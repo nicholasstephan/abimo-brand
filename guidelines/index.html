@@ -79,16 +79,6 @@
             box-shadow: var(--shadow-1); padding: var(--space-5); }
     .card > :last-child { margin-bottom: 0; }
 
-    /* The "proposed" tag: a rule that is new and waits on the owner. */
-    .proposed {
-      display: inline-flex; align-items: center; gap: 5px; vertical-align: 0.15em;
-      font: 600 11px/1 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase;
-      color: var(--ink); background: var(--warn-surface); border: 1px solid var(--warn);
-      border-radius: var(--radius-pill); padding: 3px 7px; margin-left: 6px; white-space: nowrap;
-    }
-    .proposed::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--warn); }
-    h2 .proposed, h3 .proposed { font-size: 11px; letter-spacing: 0.04em; }
-
     .note-hand { font-family: "Caveat", cursive; font-weight: 700; color: var(--accent); font-size: 22px; line-height: 1.1; }
 
     /* -- The desk's dot grid ---------------------------------------- */
@@ -107,9 +97,6 @@
     .lines li::before { content: ""; flex: none; width: 0.36em; height: 0.36em; border-radius: 50%; background: var(--accent);
                         transform: translateY(-0.08em); }
     .story { font-size: 18px; line-height: 1.65; }
-    .legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: 14px; color: var(--ink-secondary);
-              background: var(--surface-sunken); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); margin-top: var(--space-7); }
-    .legend .proposed { margin-left: 0; }
 
     /* -- Tables ------------------------------------------------------ */
     .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-lg); }
@@ -372,8 +359,6 @@
         <li>Bring the AI you already pay for.</li>
       </ul>
       <p class="muted small" style="margin-top: var(--space-5)">The look in one line: graphite and white, with one burnt-orange accent — the core.</p>
-
-      <div class="legend"><span class="proposed">proposed</span> marks a rule that is new and waits on the owner’s review. Everything untagged is settled.</div>
     </section>
 
     <!-- 2 ============================================================ -->
@@ -386,7 +371,7 @@
           <thead><tr><th>Name</th><th>What it is</th><th>Write it</th><th>Don’t write</th></tr></thead>
           <tbody>
             <tr><td data-h="Name"><strong>Abimo</strong></td><td data-h="What it is">The company, and the family of products.</td><td data-h="Write it">Abimo</td><td data-h="Don’t write"><span class="no">ABIMO</span>, <span class="no">abimo</span> in running text</td></tr>
-            <tr><td data-h="Name"><strong>Abimo Desk</strong></td><td data-h="What it is">The desktop app.</td><td data-h="Write it">Abimo Desk — both words, both capitalised. Afterwards “Abimo Desk” again, or “the app”.</td><td data-h="Don’t write"><span class="no">AbimoDesk</span>, <span class="no">Abimo desk</span>, <span class="no">ABIMO DESK</span>, <span class="no">Desk</span> alone for the app <span class="proposed">proposed</span></td></tr>
+            <tr><td data-h="Name"><strong>Abimo Desk</strong></td><td data-h="What it is">The desktop app.</td><td data-h="Write it">Abimo Desk — both words, both capitalised. Afterwards “Abimo Desk” again, or “the app”.</td><td data-h="Don’t write"><span class="no">AbimoDesk</span>, <span class="no">Abimo desk</span>, <span class="no">ABIMO DESK</span>, <span class="no">Desk</span> alone for the app</td></tr>
             <tr><td data-h="Name"><strong>Abimo Cloud</strong></td><td data-h="What it is">The planned hosted version.</td><td data-h="Write it">Abimo Cloud — said to be planned until it ships.</td><td data-h="Don’t write"><span class="no">Abimo Desk Cloud</span>, <span class="no">the cloud version</span></td></tr>
             <tr><td data-h="Name"><strong>the desk</strong></td><td data-h="What it is">The surface where a person and their AI build tools, beside the conversation.</td><td data-h="Write it">the desk — lowercase, with “the”: “on the desk”, “an empty desk”.</td><td data-h="Don’t write"><span class="no">the Desk</span>, <span class="no">canvas</span>, <span class="no">workspace</span></td></tr>
             <tr><td data-h="Name"><strong><code>.desk</code></strong></td><td data-h="What it is">The document file a person keeps.</td><td data-h="Write it">a <code>.desk</code> file — lowercase, with its dot, in monospace where the type allows.</td><td data-h="Don’t write"><span class="no">.DESK</span>, <span class="no">Desk file</span></td></tr>
@@ -460,7 +445,7 @@
       </div>
       <p class="muted small" style="margin-top: var(--space-3)">Stroke 9, round caps. The bowls of a, b and o are circles of radius 24; the b’s ascender ends level with the top of the i’s dot. Spacing is optical, edge to edge: a–b 14, b–i 8, i–m 13, m–o 10. Only the a carries the orange core.</p>
 
-      <h3>Clear space <span class="proposed">proposed</span></h3>
+      <h3>Clear space</h3>
       <p>Keep a margin of at least <strong>the core’s diameter</strong> on every side, measured at the size the logo is drawn — about a quarter of the mark’s height, and a fifth of the wordmark’s. Nothing else (text, edges, other logos) enters it.</p>
       <div class="grid g2">
         <div class="card clear" style="--cs: 24px"><div class="clear-box"><span class="x t">x</span><span class="x l">x</span>
@@ -472,7 +457,7 @@
       </div>
       <p class="muted small" style="margin-top: var(--space-3)">x = the diameter of the orange core.</p>
 
-      <h3>Minimum sizes <span class="proposed">proposed</span></h3>
+      <h3>Minimum sizes</h3>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Piece</th><th>Screen</th><th>Print</th><th>Below that</th></tr></thead>
@@ -496,7 +481,7 @@
         </div>
         <div class="place">
           <div class="stage photo"><div class="calm"><img class="tl" src="../logo/tile-light.svg" alt="Tile on a photograph"></div></div>
-          <p><strong>On photos</strong> <span class="proposed">proposed</span>: use the tile, or put the mark or wordmark on a calm, even area — the <code>-light</code> files on a light area, the <code>-dark</code> files on a dark one. Never over detail, and never with a box, glow or shadow added behind it.</p>
+          <p><strong>On photos</strong>: use the tile, or put the mark or wordmark on a calm, even area — the <code>-light</code> files on a light area, the <code>-dark</code> files on a dark one. Never over detail, and never with a box, glow or shadow added behind it.</p>
         </div>
       </div>
 
@@ -561,7 +546,7 @@
         <div style="font-style:italic">Italic<small>emphasis, Latin</small></div>
       </div>
 
-      <h3>Type scale <span class="proposed">proposed</span></h3>
+      <h3>Type scale</h3>
       <p class="muted small">For marketing and documents. Display and H1 scale down on phones (shown live: resize the page).</p>
       <div class="card" style="padding-top: 0; padding-bottom: 0">
         <div class="scale-row"><div class="meta"><b>Display</b>64 / 1.04 · 700 · −0.02em<br>phone 40</div><div class="t-display">Start with an empty desk.</div></div>
@@ -581,7 +566,7 @@
         <button class="btn primary" type="button" style="height: 40px; padding: 0 var(--space-5); font-size: 15px">Download Abimo Desk</button>
       </div>
 
-      <h3>Caveat, the hand <span class="proposed">proposed</span></h3>
+      <h3>Caveat, the hand</h3>
       <p><strong>Caveat</strong> (600 and 700) is a pencil in the margin: short annotations and notes beside a picture or a diagram, in the accent or in <code>--ink-secondary</code>, tilted a degree or two. <strong>Never</strong> headlines, body text or interface.</p>
       <div class="grid g2">
         <div class="desk-ground hand-demo">
@@ -652,7 +637,7 @@
         <div class="demo-bar"><span>the desk’s own dots rise into the tool</span><button class="btn" type="button" id="ground-replay">Replay</button></div>
       </div>
 
-      <h3>Timing <span class="proposed">proposed</span></h3>
+      <h3>Timing</h3>
       <div class="table-wrap">
         <table class="timing">
           <thead><tr><th>Move</th><th>Timing</th><th>Easing</th></tr></thead>

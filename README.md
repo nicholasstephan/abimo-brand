@@ -56,7 +56,7 @@ colour).
 | `logo/tile-{light,dark}.svg` | The mark knocked out of a rounded square (the app icon / file tile). |
 | `logo/wordmark-{light,dark}.svg` | The drawn wordmark, "abimo". |
 | `scripts/logos.mjs` | Writes everything in `logo/`. |
-| `guidelines/index.html` | The brand guidelines: the reference for anything made for Abimo. One self-contained page that uses only this package's files (`../tokens.css`, `../fonts.css`, `../logo/`), reads its colour swatches from `tokens.css` at runtime, and works from `file://`. Rules still awaiting the owner are tagged *proposed*. |
+| `guidelines/index.html` | The brand guidelines: the reference for anything made for Abimo. One self-contained page that uses only this package's files (`../tokens.css`, `../fonts.css`, `../logo/`), reads its colour swatches from `tokens.css` at runtime, and works from `file://`. |
 
 ## Regenerate the logos
 

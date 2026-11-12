@@ -8,13 +8,15 @@
     "./tokens.css": "./tokens.css",
     "./fonts.css": "./fonts.css",
     "./fonts/*": "./fonts/*",
-    "./logo/*": "./logo/*"
+    "./logo/*": "./logo/*",
+    "./guidelines/*": "./guidelines/*"
   },
   "files": [
     "tokens.css",
     "fonts.css",
     "fonts",
-    "logo"
+    "logo",
+    "guidelines"
   ],
   "scripts": {
     "logos": "node scripts/logos.mjs"

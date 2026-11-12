@@ -1,6 +1,6 @@
 // Writes the static logo SVGs in logo/ from the geometry of the brand
-// board, board/ideas.html: its #mark and #tile symbols and its
-// drawnWord() function. Run: node scripts/logos.mjs
+// board (ideas.html, kept in the archive repo under design/abimo brand/):
+// its #mark and #tile symbols and its drawnWord() function. Run: node scripts/logos.mjs
 // Output is deterministic; running it twice changes nothing.
 
 import { mkdirSync, writeFileSync } from "node:fs";

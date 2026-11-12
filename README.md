@@ -4,6 +4,10 @@ Abimo's brand as plain files: the design tokens, the self-hosted fonts and
 the logos. Abimo Desk (the app) and the Abimo website both install it as a
 dependency straight from git, so they draw from one source.
 
+**The brand guidelines** are [`guidelines/index.html`](guidelines/index.html):
+naming, logo, colour, type, voice, motion and the Companion. Open it straight
+from disk; it loads only this package's own files.
+
 There is **no build step, and none may ever be added.** The package is
 installed from git as committed, so every file it ships is committed as-is.
 A change is made to the files themselves. The logos are the only generated
@@ -52,7 +56,7 @@ colour).
 | `logo/tile-{light,dark}.svg` | The mark knocked out of a rounded square (the app icon / file tile). |
 | `logo/wordmark-{light,dark}.svg` | The drawn wordmark, "abimo". |
 | `scripts/logos.mjs` | Writes everything in `logo/`. |
-| `board/ideas.html` | The brand board of record, unchanged. The logo geometry comes from it. |
+| `guidelines/index.html` | The brand guidelines: the reference for anything made for Abimo. One self-contained page that uses only this package's files (`../tokens.css`, `../fonts.css`, `../logo/`), reads its colour swatches from `tokens.css` at runtime, and works from `file://`. Rules still awaiting the owner are tagged *proposed*. |
 
 ## Regenerate the logos
 
@@ -60,9 +64,9 @@ colour).
 node scripts/logos.mjs     # or: npm run logos
 ```
 
-It writes `logo/` from the board's geometry (the `#mark` and `#tile`
-symbols and `drawnWord()` in `board/ideas.html`) and the theme colours from
-`tokens.css`. The output is deterministic: run on unchanged sources, it
+It writes `logo/` from the brand board's geometry (the `#mark` and `#tile`
+symbols and `drawnWord()` in `ideas.html`, which stays in the archive repo
+under `design/abimo brand/`) and the theme colours from `tokens.css`. The output is deterministic: run on unchanged sources, it
 leaves `git status` clean. Commit what it writes.
 
 ## To do

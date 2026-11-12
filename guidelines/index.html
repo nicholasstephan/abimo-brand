@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abimo — Brand guidelines</title>
+  <link rel="icon" href="../logo/mark-light.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../fonts.css">
+  <script>
+    // Theme before first paint: the OS appearance, unless the reader chose one on this page.
+    (function () {
+      var chosen = null;
+      try { chosen = sessionStorage.getItem("abimo-theme"); } catch (e) {}
+      var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = chosen || (dark ? "dark" : "light");
+    })();
+  </script>
+  <style>
+    /* Every colour here is a token from ../tokens.css. No colour literals. */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body {
+      margin: 0; background: var(--surface); color: var(--ink);
+      font-family: "Inter", var(--font-ui); font-size: 16px; line-height: 1.6;
+      -webkit-font-smoothing: antialiased; font-feature-settings: "cv11", "ss01";
+    }
+    a { color: inherit; text-decoration-color: var(--ink-faint); text-underline-offset: 3px; }
+    a:hover { text-decoration-color: var(--accent); }
+    code, kbd, pre { font-family: var(--font-mono); font-size: 0.9em; }
+    :focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-xs); }
+    img { display: block; }
+
+    /* Theme-swapped artwork: the light file on a light page, the dark file on a dark one. */
+    :root[data-theme="dark"] .for-light, :root:not([data-theme="dark"]) .for-dark { display: none; }
+
+    /* -- Sticky nav -------------------------------------------------- */
+    .nav {
+      position: sticky; top: 0; z-index: 10; background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-5); height: 56px;
+    }
+    .nav .home img { height: 18px; width: auto; }
+    .nav ol { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-1); overflow-x: auto;
+              scrollbar-width: none; flex: 1; min-width: 0; }
+    .nav ol::-webkit-scrollbar { display: none; }
+    .nav li a { display: block; white-space: nowrap; padding: 6px 10px; border-radius: var(--radius-pill);
+                font-size: 13px; font-weight: 500; color: var(--ink-secondary); text-decoration: none; }
+    .nav li a:hover { color: var(--ink); background: var(--surface-sunken); }
+    .nav li a.here { color: var(--ink); background: var(--accent-surface); }
+    .theme-toggle {
+      flex: none; height: 30px; padding: 0 var(--space-3); border-radius: var(--radius-pill);
+      border: 1px solid var(--line); background: var(--surface-raised); color: var(--ink);
+      font: 500 13px "Inter", var(--font-ui); cursor: pointer; box-shadow: var(--shadow-1);
+    }
+
+    /* -- Layout ------------------------------------------------------ */
+    main { max-width: 1040px; margin: 0 auto; padding: 0 var(--space-5) var(--space-10); }
+    section { padding-top: var(--space-10); }
+    section + section { border-top: 1px solid var(--line); margin-top: var(--space-9); }
+    .eyebrow { font: 500 13px var(--font-mono); color: var(--ink-tertiary); letter-spacing: 0.02em; margin: 0 0 var(--space-2); }
+    h1, h2, h3, h4 { font-family: "Inter", var(--font-ui); margin: 0; }
+    h1 { font-size: clamp(40px, 7vw, 64px); line-height: 1.04; font-weight: 700; letter-spacing: -0.02em; }
+    h2 { font-size: clamp(30px, 4.4vw, 40px); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; margin-bottom: var(--space-4); }
+    h3 { font-size: 22px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; margin: var(--space-8) 0 var(--space-3); }
+    h4 { font-size: 15px; font-weight: 600; margin: 0 0 var(--space-2); }
+    p { margin: 0 0 var(--space-4); max-width: 68ch; }
+    .lead { font-size: 19px; line-height: 1.55; color: var(--ink-secondary); max-width: 60ch; }
+    .muted { color: var(--ink-secondary); }
+    .small { font-size: 14px; }
+    ul.plain { padding-left: 1.2em; margin: 0 0 var(--space-4); max-width: 68ch; }
+    ul.plain li { margin-bottom: var(--space-1); }
+    .grid { display: grid; gap: var(--space-5); }
+    .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 760px) { .g2, .g3 { grid-template-columns: minmax(0, 1fr); } }
+
+    .card { background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-1); padding: var(--space-5); }
+    .card > :last-child { margin-bottom: 0; }
+
+    /* The "proposed" tag: a rule that is new and waits on the owner. */
+    .proposed {
+      display: inline-flex; align-items: center; gap: 5px; vertical-align: 0.15em;
+      font: 600 11px/1 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--ink); background: var(--warn-surface); border: 1px solid var(--warn);
+      border-radius: var(--radius-pill); padding: 3px 7px; margin-left: 6px; white-space: nowrap;
+    }
+    .proposed::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--warn); }
+    h2 .proposed, h3 .proposed { font-size: 11px; letter-spacing: 0.04em; }
+
+    .note-hand { font-family: "Caveat", cursive; font-weight: 700; color: var(--accent); font-size: 22px; line-height: 1.1; }
+
+    /* -- The desk's dot grid ---------------------------------------- */
+    .desk-ground {
+      position: relative; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden;
+      background-color: var(--surface-sunken);
+      background-image: radial-gradient(var(--ink-faint) 1.2px, transparent 1.3px); background-size: 24px 24px;
+    }
+
+    /* -- Intro ------------------------------------------------------- */
+    .hero { padding-top: var(--space-9); }
+    .hero .word { height: clamp(44px, 9vw, 84px); width: auto; margin-bottom: var(--space-7); }
+    .lines { display: grid; gap: var(--space-3); margin: var(--space-7) 0 0; padding: 0; list-style: none; }
+    .lines li { font-size: clamp(24px, 3.6vw, 34px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2;
+                display: flex; align-items: baseline; gap: 14px; }
+    .lines li::before { content: ""; flex: none; width: 0.36em; height: 0.36em; border-radius: 50%; background: var(--accent);
+                        transform: translateY(-0.08em); }
+    .story { font-size: 18px; line-height: 1.65; }
+    .legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: 14px; color: var(--ink-secondary);
+              background: var(--surface-sunken); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); margin-top: var(--space-7); }
+    .legend .proposed { margin-left: 0; }
+
+    /* -- Tables ------------------------------------------------------ */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-lg); }
+    table { border-collapse: collapse; width: 100%; font-size: 15px; }
+    th, td { text-align: left; vertical-align: top; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--line); }
+    tr:last-child td { border-bottom: 0; }
+    th { font: 500 12px var(--font-mono); color: var(--ink-tertiary); background: var(--surface-sunken); letter-spacing: 0.02em; }
+    td strong { font-weight: 600; }
+    .no { color: var(--danger); text-decoration: line-through; text-decoration-thickness: 1px; }
+    @media (max-width: 760px) {
+      table.stack thead { display: none; }
+      table.stack tr { display: block; border-bottom: 1px solid var(--line); padding: var(--space-2) 0; }
+      table.stack tr:last-child { border-bottom: 0; }
+      table.stack td { display: block; border: 0; padding: var(--space-1) var(--space-4); }
+      table.stack td::before { content: attr(data-h); display: block; font: 500 11px var(--font-mono); color: var(--ink-tertiary); }
+    }
+
+    /* -- Logo -------------------------------------------------------- */
+    .logo-pair { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+    .logo-pair > div { background: var(--surface); color: var(--ink); padding: var(--space-6) var(--space-5) var(--space-4);
+                       display: flex; flex-direction: column; align-items: center; gap: var(--space-4); min-height: 210px; }
+    .logo-pair > div[data-theme="light"] { background: var(--surface); }
+    .logo-pair .art { flex: 1; display: flex; align-items: center; justify-content: center; gap: var(--space-5); flex-wrap: wrap; }
+    .logo-pair .cap { font: 500 12px var(--font-mono); color: var(--ink-tertiary); }
+    @media (max-width: 560px) { .logo-pair { grid-template-columns: 1fr; } }
+    .sizes { display: flex; align-items: flex-end; gap: var(--space-4); }
+    .sizes figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .sizes figcaption { font: 500 11px var(--font-mono); color: var(--ink-tertiary); }
+
+    .clear { display: flex; justify-content: center; align-items: center; padding: var(--space-6); }
+    .clear-box { position: relative; padding: var(--cs); outline: 1px dashed var(--accent); outline-offset: 0; }
+    .clear-box img { outline: 1px solid var(--line); }
+    .clear-box .x { position: absolute; font: 600 12px var(--font-mono); color: var(--accent); }
+    .clear-box .x.t { top: calc(var(--cs) / 2); left: 50%; transform: translate(-50%, -50%); line-height: 1; }
+    .clear-box .x.l { left: calc(var(--cs) / 2); top: 50%; transform: translate(-50%, -50%); line-height: 1; }
+
+    .placements { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+    @media (max-width: 760px) { .placements { grid-template-columns: 1fr; } }
+    .place { border-radius: var(--radius-lg); border: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; background: var(--surface-raised); }
+    .place .stage { height: 170px; display: flex; align-items: center; justify-content: center; background: var(--surface); }
+    .place .stage img.wm { height: 34px; width: auto; }
+    .place .stage img.tl { height: 64px; width: 64px; }
+    .place p { flex: 1; margin: 0; padding: var(--space-3) var(--space-4); font-size: 14px; color: var(--ink-secondary); background: var(--surface-raised); border-top: 1px solid var(--line); }
+    /* A photograph, stood in for by token colours so the page loads nothing from outside. */
+    .photo {
+      background:
+        radial-gradient(120% 90% at 18% 22%, var(--warn-surface) 0, transparent 55%),
+        radial-gradient(90% 80% at 85% 30%, var(--accent-surface) 0, transparent 60%),
+        radial-gradient(140% 90% at 60% 110%, var(--ink-tertiary) 0, transparent 60%),
+        linear-gradient(160deg, var(--surface-sunken), var(--ink-faint)) !important;
+      position: relative;
+    }
+    .photo::after { content: "photo stand-in"; position: absolute; left: 10px; bottom: 8px; font: 500 10px var(--font-mono); color: var(--ink-secondary); }
+    .photo .calm { padding: 18px 22px; }
+
+    .donts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-3); }
+    @media (max-width: 860px) { .donts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .dont { border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; background: var(--surface-raised); }
+    .dont .stage { color: var(--ink); height: 110px; display: flex; align-items: center; justify-content: center; background: var(--surface-sunken); position: relative; overflow: hidden; }
+    .dont .stage::after { content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to top right, transparent calc(50% - 1px), var(--danger) calc(50% - 1px), var(--danger) calc(50% + 1px), transparent calc(50% + 1px)); opacity: .55; }
+    .dont p { margin: 0; padding: var(--space-2) var(--space-3); font-size: 13px; }
+    .dont p b { color: var(--danger); font-weight: 600; }
+    .d-recolour { filter: hue-rotate(150deg) saturate(1.6); }
+    .d-stretch { transform: scaleX(1.7); }
+    .d-rotate { transform: rotate(-18deg); }
+    .d-font { font-weight: 800; font-size: 34px; letter-spacing: -0.03em; }
+
+    .downloads { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-2); }
+    .downloads a { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3);
+                   border: 1px solid var(--line); border-radius: var(--radius-md); text-decoration: none; background: var(--surface-raised); }
+    .downloads a:hover { border-color: var(--accent); }
+    .downloads .thumb { width: 36px; height: 36px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; flex: none; }
+    .downloads .thumb img { max-width: 30px; max-height: 24px; }
+    .downloads code { font-size: 13px; }
+
+    /* -- Colour ------------------------------------------------------ */
+    .swatch-group { margin-bottom: var(--space-6); }
+    .swatch-rows { border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+    .swatch-row { display: grid; grid-template-columns: minmax(150px, 1.1fr) 1fr 1fr; border-bottom: 1px solid var(--line); }
+    .swatch-row:last-child { border-bottom: 0; }
+    .swatch-row .role { padding: var(--space-3) var(--space-4); background: var(--surface-raised); }
+    .swatch-row .role b { display: block; font-weight: 600; font-size: 15px; }
+    .swatch-row .role code { font-size: 12px; color: var(--ink-secondary); }
+    .swatch-row .role span { display: block; font-size: 13px; color: var(--ink-tertiary); margin-top: 2px; }
+    .sw { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4);
+          background: var(--surface); color: var(--ink); border-left: 1px solid var(--line); }
+    .sw .chip { width: 44px; height: 44px; border-radius: var(--radius-sm); flex: none; box-shadow: inset 0 0 0 1px var(--line); }
+    .sw .chip.aa { display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; }
+    .sw .hex { font: 500 13px var(--font-mono); }
+    .sw .theme { font: 500 10px var(--font-mono); color: var(--ink-tertiary); text-transform: uppercase; letter-spacing: 0.06em; }
+    .sw .ratio { display: block; font-size: 12px; color: var(--ink-secondary); }
+    .flag { display: inline-block; font: 600 10px/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em;
+            border-radius: var(--radius-pill); padding: 3px 6px; margin-left: 4px; vertical-align: 1px; }
+    .flag.ok { background: var(--ok-surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ok); }
+    .flag.fill { background: var(--surface-sunken); color: var(--ink-secondary); box-shadow: inset 0 0 0 1px var(--ink-faint); }
+    @media (max-width: 760px) {
+      .swatch-row { grid-template-columns: 1fr 1fr; }
+      .swatch-row .role { grid-column: 1 / -1; }
+      .sw:nth-child(2) { border-left: 0; }
+    }
+    .ratio-bar { display: flex; height: 44px; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--line); margin: var(--space-3) 0 var(--space-2); }
+    .ratio-bar span { display: block; }
+
+    /* -- Type -------------------------------------------------------- */
+    .specimen { font-size: clamp(64px, 14vw, 140px); line-height: 1; font-weight: 700; letter-spacing: -0.03em; margin: 0; }
+    .weights { display: flex; flex-wrap: wrap; gap: var(--space-5) var(--space-6); margin: var(--space-4) 0; }
+    .weights div { font-size: 26px; letter-spacing: -0.01em; }
+    .weights small { display: block; font: 500 11px var(--font-mono); color: var(--ink-tertiary); letter-spacing: 0; }
+    .scale-row { display: grid; grid-template-columns: 170px 1fr; gap: var(--space-4); align-items: baseline; padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
+    .scale-row:last-child { border-bottom: 0; }
+    .scale-row .meta { font: 500 12px/1.6 var(--font-mono); color: var(--ink-tertiary); }
+    .scale-row .meta b { color: var(--ink); font-weight: 600; display: block; }
+    @media (max-width: 640px) { .scale-row { grid-template-columns: 1fr; gap: var(--space-1); } }
+    .t-display { font-size: clamp(40px, 7vw, 64px); line-height: 1.04; font-weight: 700; letter-spacing: -0.02em; }
+    .t-h1 { font-size: clamp(32px, 5vw, 44px); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
+    .t-h2 { font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -0.015em; }
+    .t-h3 { font-size: 22px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; }
+    .t-body { font-size: 17px; line-height: 1.65; font-weight: 400; }
+    .t-caption { font-size: 13px; line-height: 1.4; font-weight: 500; letter-spacing: 0.01em; color: var(--ink-secondary); }
+    .sample { padding: var(--space-7) var(--space-6); }
+    .sample .t-display { margin-bottom: var(--space-3); }
+    .sample .t-body { color: var(--ink-secondary); max-width: 52ch; }
+    .hand-demo { position: relative; padding: var(--space-6) var(--space-6) var(--space-8); }
+    .hand-demo .note-hand { position: absolute; right: var(--space-6); bottom: var(--space-4); transform: rotate(-2deg); }
+
+    /* -- Voice ------------------------------------------------------- */
+    .dodont { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+    .dodont > div { padding: var(--space-4) var(--space-5); border-bottom: 1px solid var(--line); }
+    .dodont > div:nth-last-child(-n+2) { border-bottom: 0; }
+    .dodont .do { background: var(--surface-raised); }
+    .dodont .dont-say { background: var(--surface-sunken); color: var(--ink-secondary); border-left: 1px solid var(--line); }
+    .dodont .h { font: 600 11px var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; }
+    .dodont .do .h { color: var(--ok); }
+    .dodont .dont-say .h { color: var(--danger); }
+    .dodont q { quotes: "“" "”"; font-size: 17px; }
+    .dodont .why { display: block; font-size: 13px; color: var(--ink-tertiary); margin-top: 4px; }
+    @media (max-width: 640px) {
+      .dodont { grid-template-columns: 1fr; }
+      .dodont .dont-say { border-left: 0; }
+      .dodont > div:nth-last-child(2) { border-bottom: 1px solid var(--line); }
+    }
+
+    /* -- Motion ------------------------------------------------------ */
+    .typed-stage { min-height: 280px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-5); padding: var(--space-7) var(--space-5); }
+    .typed-stage .word { height: 56px; width: auto; }
+    .typed { font-size: clamp(22px, 3.4vw, 32px); font-weight: 400; letter-spacing: -0.02em; min-height: 1.3em; text-align: center; }
+    /* The block cursor: the app's streaming caret (8 × 15 at 15px), scaled with the text. */
+    .cursor { display: inline-block; width: 0.53em; height: 1em; background: var(--accent); border-radius: var(--radius-2xs);
+              margin-left: 0.08em; vertical-align: -0.14em; }
+    .cursor.idle { animation: blink var(--dur-blink) steps(2) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .demo-bar { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4);
+                border-top: 1px solid var(--line); background: var(--surface-raised); font: 500 12px var(--font-mono); color: var(--ink-tertiary); }
+    .btn { height: 30px; padding: 0 var(--space-3); border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--surface);
+           color: var(--ink); font: 500 13px "Inter", var(--font-ui); cursor: pointer; box-shadow: var(--shadow-1); }
+    .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+    .btn.primary:hover { background: var(--accent-hover); }
+    .demo { border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+    .demo .desk-ground { border: 0; border-radius: 0; }
+
+    .ground { position: relative; aspect-ratio: 16 / 9; }
+    .ground svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .ground .intro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.2%; }
+    .ground .intro img { height: 12%; width: auto; }
+    .ground .intro .typed { font-size: clamp(14px, 3vw, 28px); }
+    .ground .g { opacity: 0; transform-box: fill-box; transform-origin: center; }
+    .ground.play .intro { animation: introOut .7s ease-in 2.2s both; }
+    .ground.play .g-dot { animation: pop .28s cubic-bezier(.3, 1.6, .5, 1) both; }
+    .ground.play .g-fade { animation: fadeIn .6s ease-out both; }
+    @keyframes introOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-18px); } }
+    @keyframes pop { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: scale(1); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .ground.still .intro { display: none; }
+    .ground.still .g { opacity: 1; }
+    .timing { font-size: 14px; }
+    .timing td:first-child { white-space: nowrap; font-weight: 600; }
+    .timing code { font-size: 12px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .cursor.idle { animation: none; }
+      .ground.play .intro, .ground.play .g-dot, .ground.play .g-fade { animation: none; }
+      .ground.play .intro { display: none; }
+      .ground.play .g { opacity: 1; }
+    }
+
+    /* -- Companion --------------------------------------------------- */
+    .companion .desk-ground { min-height: 240px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3); padding: var(--space-5); }
+    .companion .note-hand { position: absolute; right: 14px; bottom: 10px; font-size: 19px; }
+    .yesno { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); }
+    @media (max-width: 640px) { .yesno { grid-template-columns: 1fr; } }
+    .yesno h4 { display: flex; align-items: center; gap: 8px; }
+    .yesno .yes h4::before, .yesno .nope h4::before { content: ""; width: 8px; height: 8px; border-radius: 50%; }
+    .yesno .yes h4::before { background: var(--ok); }
+    .yesno .nope h4::before { background: var(--danger); }
+
+    /* -- Package ----------------------------------------------------- */
+    pre { background: var(--surface-sunken); border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-4);
+          overflow-x: auto; line-height: 1.55; margin: 0 0 var(--space-4); }
+    pre .c { color: var(--ink-tertiary); }
+
+    footer { border-top: 1px solid var(--line); margin-top: var(--space-10); padding: var(--space-6) var(--space-5);
+             display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: space-between; align-items: center;
+             color: var(--ink-tertiary); font-size: 14px; max-width: 1040px; margin-left: auto; margin-right: auto; }
+    footer img { height: 16px; width: auto; }
+  </style>
+</head>
+<body>
+
+  <!-- Shared drawing defs: the pencil tooth for the Companion -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="pencil-tooth" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="3" result="noise" seed="4"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.65" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <nav class="nav" aria-label="Sections">
+    <a class="home" href="#introduction" aria-label="Abimo — top">
+      <img class="for-light" src="../logo/wordmark-light.svg" alt="abimo">
+      <img class="for-dark" src="../logo/wordmark-dark.svg" alt="abimo">
+    </a>
+    <ol>
+      <li><a href="#introduction">Introduction</a></li>
+      <li><a href="#naming">Naming</a></li>
+      <li><a href="#logo">Logo</a></li>
+      <li><a href="#colour">Colour</a></li>
+      <li><a href="#typography">Typography</a></li>
+      <li><a href="#voice">Voice</a></li>
+      <li><a href="#motion">Motion</a></li>
+      <li><a href="#companion">Companion</a></li>
+      <li><a href="#package">Using the package</a></li>
+    </ol>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch light and dark">Dark</button>
+  </nav>
+
+  <main>
+
+    <!-- 1 ============================================================ -->
+    <section id="introduction" class="hero">
+      <img class="word for-light" src="../logo/wordmark-light.svg" alt="abimo">
+      <img class="word for-dark" src="../logo/wordmark-dark.svg" alt="abimo">
+      <p class="eyebrow">01 · Introduction</p>
+      <h1>Brand guidelines</h1>
+      <p class="lead" style="margin-top: var(--space-4)">The reference for anything made for Abimo — a screen, a page, a deck, a sticker. For designers, marketing and engineers alike.</p>
+
+      <h3>The name</h3>
+      <p><strong>Abimo</strong> comes from the Latin <i>ab imo</i>, “from the ground up.” It is what the product does: you start with nothing on the desk, and a tool rises from it as you talk.</p>
+
+      <h3>The story</h3>
+      <p class="story">Abimo Desk starts with an empty desk. Say what you need — a tracker, a briefing, a dashboard for the numbers you watch every morning — and it takes shape as you talk, built by you and the AI you already pay for. Change anything. Ask why. Ask again. When you close it, it’s a file: a <code>.desk</code> that is yours to keep, to send, and to open next year.</p>
+
+      <h3>Brand lines</h3>
+      <ul class="lines">
+        <li>Start with an empty desk.</li>
+        <li>Build the tools your work needs.</li>
+        <li>Bring the AI you already pay for.</li>
+      </ul>
+      <p class="muted small" style="margin-top: var(--space-5)">The look in one line: graphite and white, with one burnt-orange accent — the core.</p>
+
+      <div class="legend"><span class="proposed">proposed</span> marks a rule that is new and waits on the owner’s review. Everything untagged is settled.</div>
+    </section>
+
+    <!-- 2 ============================================================ -->
+    <section id="naming">
+      <p class="eyebrow">02 · Naming</p>
+      <h2>Naming</h2>
+      <p>Six names, each with one job. In prose they are always written the same way.</p>
+      <div class="table-wrap">
+        <table class="stack">
+          <thead><tr><th>Name</th><th>What it is</th><th>Write it</th><th>Don’t write</th></tr></thead>
+          <tbody>
+            <tr><td data-h="Name"><strong>Abimo</strong></td><td data-h="What it is">The company, and the family of products.</td><td data-h="Write it">Abimo</td><td data-h="Don’t write"><span class="no">ABIMO</span>, <span class="no">abimo</span> in running text</td></tr>
+            <tr><td data-h="Name"><strong>Abimo Desk</strong></td><td data-h="What it is">The desktop app.</td><td data-h="Write it">Abimo Desk — both words, both capitalised. Afterwards “Abimo Desk” again, or “the app”.</td><td data-h="Don’t write"><span class="no">AbimoDesk</span>, <span class="no">Abimo desk</span>, <span class="no">ABIMO DESK</span>, <span class="no">Desk</span> alone for the app <span class="proposed">proposed</span></td></tr>
+            <tr><td data-h="Name"><strong>Abimo Cloud</strong></td><td data-h="What it is">The planned hosted version.</td><td data-h="Write it">Abimo Cloud — said to be planned until it ships.</td><td data-h="Don’t write"><span class="no">Abimo Desk Cloud</span>, <span class="no">the cloud version</span></td></tr>
+            <tr><td data-h="Name"><strong>the desk</strong></td><td data-h="What it is">The surface where a person and their AI build tools, beside the conversation.</td><td data-h="Write it">the desk — lowercase, with “the”: “on the desk”, “an empty desk”.</td><td data-h="Don’t write"><span class="no">the Desk</span>, <span class="no">canvas</span>, <span class="no">workspace</span></td></tr>
+            <tr><td data-h="Name"><strong><code>.desk</code></strong></td><td data-h="What it is">The document file a person keeps.</td><td data-h="Write it">a <code>.desk</code> file — lowercase, with its dot, in monospace where the type allows.</td><td data-h="Don’t write"><span class="no">.DESK</span>, <span class="no">Desk file</span></td></tr>
+            <tr><td data-h="Name"><strong>abimodesk.com</strong></td><td data-h="What it is">The website. Links go to <a href="https://www.abimodesk.com">www.abimodesk.com</a>.</td><td data-h="Write it">abimodesk.com — lowercase, without https:// or www. in prose.</td><td data-h="Don’t write"><span class="no">AbimoDesk.com</span>, <span class="no">www.AbimoDesk.com</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Prose versus the wordmark</h3>
+      <div class="grid g2">
+        <div class="card">
+          <h4>In text: capitalised</h4>
+          <p>Write <strong>Abimo</strong> and <strong>Abimo Desk</strong> in sentences, titles, legal copy and alt text, in whatever face the text is set in.</p>
+        </div>
+        <div class="card">
+          <h4>As the logo: lowercase, drawn</h4>
+          <p style="display:flex; align-items:center; gap: var(--space-3); flex-wrap: wrap">The lowercase
+            <img class="for-light" src="../logo/wordmark-light.svg" alt="abimo" style="height:18px; width:auto">
+            <img class="for-dark" src="../logo/wordmark-dark.svg" alt="abimo" style="height:18px; width:auto">
+            exists only as the drawn wordmark. Never typeset “abimo” in a font to stand in for it.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 ============================================================ -->
+    <section id="logo">
+      <p class="eyebrow">03 · Logo</p>
+      <h2>Logo</h2>
+      <p>Three pieces, one geometry. The mark is the wordmark’s first letter alone: a bowl of radius 24 with a stem tangent to it, stroke 10, and the orange core at its centre. Every letter of the wordmark is built from that circle and stem.</p>
+
+      <h3>The mark</h3>
+      <div class="logo-pair">
+        <div data-theme="light"><div class="art">
+          <div class="sizes">
+            <figure><img src="../logo/mark-light.svg" width="96" height="96" alt="Abimo mark, light"><figcaption>96</figcaption></figure>
+            <figure><img src="../logo/mark-light.svg" width="48" height="48" alt=""><figcaption>48</figcaption></figure>
+            <figure><img src="../logo/mark-light.svg" width="24" height="24" alt=""><figcaption>24</figcaption></figure>
+            <figure><img src="../logo/mark-light.svg" width="16" height="16" alt=""><figcaption>16</figcaption></figure>
+          </div></div><span class="cap">mark-light.svg · on light</span></div>
+        <div data-theme="dark"><div class="art">
+          <div class="sizes">
+            <figure><img src="../logo/mark-dark.svg" width="96" height="96" alt="Abimo mark, dark"><figcaption>96</figcaption></figure>
+            <figure><img src="../logo/mark-dark.svg" width="48" height="48" alt=""><figcaption>48</figcaption></figure>
+            <figure><img src="../logo/mark-dark.svg" width="24" height="24" alt=""><figcaption>24</figcaption></figure>
+            <figure><img src="../logo/mark-dark.svg" width="16" height="16" alt=""><figcaption>16</figcaption></figure>
+          </div></div><span class="cap">mark-dark.svg · on dark</span></div>
+      </div>
+      <p class="muted small" style="margin-top: var(--space-3)">For the menu bar, favicons and inline use. <code>mark-mono.svg</code> takes the colour of the text around it, for one-colour printing, engraving and system glyphs.</p>
+
+      <h3>The tile</h3>
+      <div class="logo-pair">
+        <div data-theme="light"><div class="art">
+          <div class="sizes">
+            <figure><img src="../logo/tile-light.svg" width="96" height="96" alt="Abimo tile, light"><figcaption>96</figcaption></figure>
+            <figure><img src="../logo/tile-light.svg" width="48" height="48" alt=""><figcaption>48</figcaption></figure>
+            <figure><img src="../logo/tile-light.svg" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+          </div></div><span class="cap">tile-light.svg · on light</span></div>
+        <div data-theme="dark"><div class="art">
+          <div class="sizes">
+            <figure><img src="../logo/tile-dark.svg" width="96" height="96" alt="Abimo tile, dark"><figcaption>96</figcaption></figure>
+            <figure><img src="../logo/tile-dark.svg" width="48" height="48" alt=""><figcaption>48</figcaption></figure>
+            <figure><img src="../logo/tile-dark.svg" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+          </div></div><span class="cap">tile-dark.svg · on dark</span></div>
+      </div>
+      <p class="muted small" style="margin-top: var(--space-3)">The mark reversed out of a graphite tile: the dock, the <code>.desk</code> file icon, social avatars. It carries its own ground, so it is the piece to reach for on busy backgrounds.</p>
+
+      <h3>The wordmark</h3>
+      <div class="logo-pair">
+        <div data-theme="light"><div class="art"><img src="../logo/wordmark-light.svg" alt="abimo wordmark, light" style="height:56px; width:auto"></div><span class="cap">wordmark-light.svg · on light</span></div>
+        <div data-theme="dark"><div class="art"><img src="../logo/wordmark-dark.svg" alt="abimo wordmark, dark" style="height:56px; width:auto"></div><span class="cap">wordmark-dark.svg · on dark</span></div>
+      </div>
+      <p class="muted small" style="margin-top: var(--space-3)">Stroke 9, round caps. The bowls of a, b and o are circles of radius 24; the b’s ascender ends level with the top of the i’s dot. Spacing is optical, edge to edge: a–b 14, b–i 8, i–m 13, m–o 10. Only the a carries the orange core.</p>
+
+      <h3>Clear space <span class="proposed">proposed</span></h3>
+      <p>Keep a margin of at least <strong>the core’s diameter</strong> on every side, measured at the size the logo is drawn — about a quarter of the mark’s height, and a fifth of the wordmark’s. Nothing else (text, edges, other logos) enters it.</p>
+      <div class="grid g2">
+        <div class="card clear" style="--cs: 24px"><div class="clear-box"><span class="x t">x</span><span class="x l">x</span>
+          <img class="for-light" src="../logo/mark-light.svg" width="92" height="92" alt="Mark with clear space">
+          <img class="for-dark" src="../logo/mark-dark.svg" width="92" height="92" alt="Mark with clear space"></div></div>
+        <div class="card clear" style="--cs: 12px"><div class="clear-box"><span class="x t">x</span><span class="x l">x</span>
+          <img class="for-light" src="../logo/wordmark-light.svg" alt="Wordmark with clear space" style="height:60px; width:auto">
+          <img class="for-dark" src="../logo/wordmark-dark.svg" alt="Wordmark with clear space" style="height:60px; width:auto"></div></div>
+      </div>
+      <p class="muted small" style="margin-top: var(--space-3)">x = the diameter of the orange core.</p>
+
+      <h3>Minimum sizes <span class="proposed">proposed</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Piece</th><th>Screen</th><th>Print</th><th>Below that</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Mark</strong></td><td>16 px tall</td><td>5 mm</td><td>Don’t use it; the core closes up.</td></tr>
+            <tr><td><strong>Tile</strong></td><td>16 px (favicon only); 32 px elsewhere</td><td>8 mm</td><td>Use the mark.</td></tr>
+            <tr><td><strong>Wordmark</strong></td><td>16 px tall (≈ 56 px wide)</td><td>20 mm wide</td><td>Use the mark.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Placement</h3>
+      <div class="placements">
+        <div class="place">
+          <div class="stage" data-theme="light"><img class="wm" src="../logo/wordmark-light.svg" alt="Wordmark on a light background"></div>
+          <p><strong>On light:</strong> the <code>-light</code> files — graphite ink, orange core.</p>
+        </div>
+        <div class="place">
+          <div class="stage" data-theme="dark"><img class="wm" src="../logo/wordmark-dark.svg" alt="Wordmark on a dark background"></div>
+          <p><strong>On dark:</strong> the <code>-dark</code> files — warm white ink, a brighter core.</p>
+        </div>
+        <div class="place">
+          <div class="stage photo"><div class="calm"><img class="tl" src="../logo/tile-light.svg" alt="Tile on a photograph"></div></div>
+          <p><strong>On photos</strong> <span class="proposed">proposed</span>: use the tile, or put the mark or wordmark on a calm, even area — the <code>-light</code> files on a light area, the <code>-dark</code> files on a dark one. Never over detail, and never with a box, glow or shadow added behind it.</p>
+        </div>
+      </div>
+
+      <h3>Don’t</h3>
+      <div class="donts">
+        <div class="dont"><div class="stage" data-theme="light"><img class="d-recolour" src="../logo/mark-light.svg" width="56" height="56" alt=""></div><p><b>Recolour.</b> Graphite and the orange core, or one colour via <code>mark-mono.svg</code>.</p></div>
+        <div class="dont"><div class="stage" data-theme="light"><img class="d-stretch" src="../logo/mark-light.svg" width="56" height="56" alt=""></div><p><b>Stretch</b> or squash. Scale both ways at once.</p></div>
+        <div class="dont"><div class="stage" data-theme="light">
+          <svg width="56" height="56" viewBox="26 26 68 68" fill="none" aria-hidden="true"><circle cx="60" cy="60" r="29" stroke="var(--ink)" stroke-width="1.4"/><circle cx="60" cy="60" r="19" stroke="var(--ink)" stroke-width="1.4"/><rect x="79" y="31" width="10" height="58" rx="5" stroke="var(--ink)" stroke-width="1.4"/><circle cx="60" cy="60" r="9" stroke="var(--accent)" stroke-width="1.4"/></svg>
+        </div><p><b>Outline.</b> The strokes are solid; never trace them.</p></div>
+        <div class="dont"><div class="stage" data-theme="light"><img class="d-rotate" src="../logo/mark-light.svg" width="56" height="56" alt=""></div><p><b>Rotate</b> or tilt. The stem stands upright.</p></div>
+        <div class="dont"><div class="stage" data-theme="light"><span class="d-font">abimo</span></div><p><b>Set it in a font.</b> The wordmark is drawn, not typed.</p></div>
+      </div>
+
+      <h3>Download</h3>
+      <ul class="downloads" id="downloads"></ul>
+      <p class="muted small" style="margin-top: var(--space-3)">The “abimo Desk” lockup (the wordmark with <em>Desk</em> in Inter Light) is still to come.</p>
+    </section>
+
+    <!-- 4 ============================================================ -->
+    <section id="colour">
+      <p class="eyebrow">04 · Colour</p>
+      <h2>Colour</h2>
+      <p>Graphite and white with one burnt-orange accent — the core. The palette is final. Every value below is read live from <code>../tokens.css</code>, so this page cannot drift from the tokens.</p>
+
+      <div class="grid g2" style="margin-bottom: var(--space-7)">
+        <div class="card">
+          <h4>Orange is the core, used sparingly</h4>
+          <p>The mark’s centre, the typing cursor, one highlight on a page, or the one primary action on a screen. Never a large field: no orange backgrounds, banners or full-bleed panels. For a quiet highlight or a selection, use the wash (<code>--accent-surface</code>).</p>
+          <div class="ratio-bar" aria-hidden="true">
+            <span style="flex: 62; background: var(--surface)"></span>
+            <span style="flex: 20; background: var(--surface-sunken)"></span>
+            <span style="flex: 15; background: var(--ink)"></span>
+            <span style="flex: 3; background: var(--accent)"></span>
+          </div>
+          <p class="muted small">Roughly the balance of a good page: mostly surface, ink for words, a sliver of orange.</p>
+        </div>
+        <div class="card">
+          <h4>Graphite and white do the work</h4>
+          <p>Depth is shadow, not colour. Text is <code>--ink</code> and its lighter steps. <strong>Warn is gold, never orange</strong>, so it can’t be mistaken for the accent. Status colours mean status only — never decoration. Both themes ship; design in both.</p>
+        </div>
+      </div>
+
+      <p class="small muted">Contrast is computed in the page (WCAG 2.x): text roles against <code>--surface</code>, <code>--accent-ink</code> against <code>--accent</code>. Under 4.5:1 is marked <span class="flag fill">fill only</span>: use it for fills, hairlines and icons beside a label, never for words.</p>
+      <div id="swatches"></div>
+      <div id="token-probe-light" data-theme="light" hidden></div>
+      <div id="token-probe-dark" data-theme="dark" hidden></div>
+    </section>
+
+    <!-- 5 ============================================================ -->
+    <section id="typography">
+      <p class="eyebrow">05 · Typography</p>
+      <h2>Typography</h2>
+      <p><strong>Inter</strong> is the brand’s type, self-hosted from <code>../fonts.css</code> (variable, roman and italic). Tight on display sizes, plain everywhere else. The app’s own interface keeps the system stack (<code>--font-ui</code>) at desktop density; Inter is for marketing, documents and anything else made for Abimo.</p>
+      <p class="specimen">Aa</p>
+      <div class="weights">
+        <div style="font-weight:300">Light<small>300 · large display only</small></div>
+        <div style="font-weight:400">Regular<small>400 · body</small></div>
+        <div style="font-weight:500">Medium<small>500 · captions, labels</small></div>
+        <div style="font-weight:600">Semibold<small>600 · headings</small></div>
+        <div style="font-weight:700">Bold<small>700 · display</small></div>
+        <div style="font-style:italic">Italic<small>emphasis, Latin</small></div>
+      </div>
+
+      <h3>Type scale <span class="proposed">proposed</span></h3>
+      <p class="muted small">For marketing and documents. Display and H1 scale down on phones (shown live: resize the page).</p>
+      <div class="card" style="padding-top: 0; padding-bottom: 0">
+        <div class="scale-row"><div class="meta"><b>Display</b>64 / 1.04 · 700 · −0.02em<br>phone 40</div><div class="t-display">Start with an empty desk.</div></div>
+        <div class="scale-row"><div class="meta"><b>Heading 1</b>44 / 1.1 · 700 · −0.02em<br>phone 32</div><div class="t-h1">Build the tools your work needs.</div></div>
+        <div class="scale-row"><div class="meta"><b>Heading 2</b>28 / 1.2 · 600 · −0.015em<br><code>--text-xxl</code></div><div class="t-h2">Bring the AI you already pay for.</div></div>
+        <div class="scale-row"><div class="meta"><b>Heading 3</b>22 / 1.3 · 600 · −0.01em<br><code>--text-xl</code></div><div class="t-h3">It’s a file you keep</div></div>
+        <div class="scale-row"><div class="meta"><b>Body</b>17 / 1.65 · 400 · 0<br><code>--leading-reading</code>, <code>--measure</code></div><div class="t-body">Say what you need — a tracker, a briefing, a dashboard for the numbers you watch every morning — and watch it take shape as you talk.</div></div>
+        <div class="scale-row"><div class="meta"><b>Caption</b>13 / 1.4 · 500 · +0.01em</div><div class="t-caption">Morning numbers · twelve weeks · updated 07:00</div></div>
+      </div>
+      <p class="muted small" style="margin-top: var(--space-3)">Letter-spacing tightens as size grows: about −0.02em on display, nothing on body. Measure: at most 70 characters (<code>--measure</code>). File names and code are set in <code>--font-mono</code>.</p>
+
+      <h3>A sample setting</h3>
+      <div class="desk-ground sample">
+        <div class="t-caption" style="margin-bottom: var(--space-3)">Abimo Desk · for macOS</div>
+        <div class="t-display">Start with an empty desk.</div>
+        <p class="t-body">Say what you need, and it takes shape as you talk. When you close it, it’s a <code>.desk</code> file — yours to keep, to send, to open next year.</p>
+        <button class="btn primary" type="button" style="height: 40px; padding: 0 var(--space-5); font-size: 15px">Download Abimo Desk</button>
+      </div>
+
+      <h3>Caveat, the hand <span class="proposed">proposed</span></h3>
+      <p><strong>Caveat</strong> (600 and 700) is a pencil in the margin: short annotations and notes beside a picture or a diagram, in the accent or in <code>--ink-secondary</code>, tilted a degree or two. <strong>Never</strong> headlines, body text or interface.</p>
+      <div class="grid g2">
+        <div class="desk-ground hand-demo">
+          <img class="for-light" src="../logo/mark-light.svg" width="72" height="72" alt="">
+          <img class="for-dark" src="../logo/mark-dark.svg" width="72" height="72" alt="">
+          <span class="note-hand">← the core, in the accent</span>
+        </div>
+        <div class="card">
+          <h4>Yes</h4>
+          <ul class="plain small"><li>“↑ built from the desk itself” beside an illustration</li><li>A marked-up screenshot in a guide</li></ul>
+          <h4>No</h4>
+          <ul class="plain small" style="margin-bottom:0"><li>A page title or a brand line</li><li>Paragraphs, buttons, menus, labels</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 ============================================================ -->
+    <section id="voice">
+      <p class="eyebrow">06 · Voice</p>
+      <h2>Voice</h2>
+      <p>Talk the way a good colleague does across a desk.</p>
+      <div class="grid g3" style="margin-bottom: var(--space-6)">
+        <div class="card"><h4>Plain and short</h4><p class="small">Common words, short sentences. One idea each. If a word needs explaining, choose another.</p></div>
+        <div class="card"><h4>Second person</h4><p class="small">Speak to “you”: your desk, your file, the AI you pay for. The person makes things; the product helps.</p></div>
+        <div class="card"><h4>Could be said aloud</h4><p class="small">No hype, no exclamation marks, no buzzwords. Read it out; if you wouldn’t say it, don’t write it.</p></div>
+      </div>
+      <div class="dodont">
+        <div class="do"><span class="h">Do</span><br><q>Start with an empty desk.</q><span class="why">An invitation, in five words.</span></div>
+        <div class="dont-say"><span class="h">Don’t</span><br><q>Unleash limitless AI-powered productivity!</q><span class="why">Hype, and says nothing.</span></div>
+        <div class="do"><span class="h">Do</span><br><q>Nothing on this desk yet. Say what you’d like to make.</q><span class="why">An empty state that tells you what to do next.</span></div>
+        <div class="dont-say"><span class="h">Don’t</span><br><q>Oops! Your workspace is empty. Get started now!</q><span class="why">Cute, loud, and the wrong word for the desk.</span></div>
+        <div class="do"><span class="h">Do</span><br><q>Bring the AI you already pay for.</q><span class="why">Concrete, and it’s about you.</span></div>
+        <div class="dont-say"><span class="h">Don’t</span><br><q>Seamlessly integrates with leading LLM providers.</q><span class="why">Jargon nobody says out loud.</span></div>
+        <div class="do"><span class="h">Do</span><br><q>When you close it, it’s a file — yours to keep.</q><span class="why">Says what happens, and whose it is.</span></div>
+        <div class="dont-say"><span class="h">Don’t</span><br><q>Your data is securely persisted in a proprietary format.</q><span class="why">Says less, and sounds like a contract.</span></div>
+        <div class="do"><span class="h">Do</span><br><q>Build the tools your work needs.</q><span class="why">The person builds; the product is the means.</span></div>
+        <div class="dont-say"><span class="h">Don’t</span><br><q>Abimo Desk revolutionizes how teams build apps.</q><span class="why">Brags, and puts the product first.</span></div>
+      </div>
+    </section>
+
+    <!-- 7 ============================================================ -->
+    <section id="motion">
+      <p class="eyebrow">07 · Motion</p>
+      <h2>Motion</h2>
+      <p>Two moves carry the brand: a line typed on behind an orange block cursor, and the desk’s dot grid rising into a tool — from the ground up.</p>
+
+      <h3>The typed line</h3>
+      <div class="demo">
+        <div class="desk-ground typed-stage">
+          <img class="word for-light" src="../logo/wordmark-light.svg" alt="abimo">
+          <img class="word for-dark" src="../logo/wordmark-dark.svg" alt="abimo">
+          <div class="typed" aria-live="polite"><span id="typed-text"></span><span class="cursor idle" id="typed-cursor" aria-hidden="true"></span></div>
+        </div>
+        <div class="demo-bar"><span id="typed-label">Start with an empty desk.</span><button class="btn" type="button" id="typed-replay">Replay</button></div>
+      </div>
+      <p class="muted small" style="margin-top: var(--space-3)">The cursor is the app’s own streaming caret: a block of <code>--accent</code> 0.53em wide and 1em tall, corners <code>--radius-2xs</code>. Solid while typing; blinking at rest.</p>
+
+      <h3>From the ground up</h3>
+      <div class="demo">
+        <div class="desk-ground ground" id="ground">
+          <svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid meet" id="ground-svg" aria-hidden="true"></svg>
+          <div class="intro">
+            <img class="for-light" src="../logo/wordmark-light.svg" alt="">
+            <img class="for-dark" src="../logo/wordmark-dark.svg" alt="">
+            <div class="typed">Start with an empty desk.<span class="cursor idle" aria-hidden="true"></span></div>
+          </div>
+        </div>
+        <div class="demo-bar"><span>the desk’s own dots rise into the tool</span><button class="btn" type="button" id="ground-replay">Replay</button></div>
+      </div>
+
+      <h3>Timing <span class="proposed">proposed</span></h3>
+      <div class="table-wrap">
+        <table class="timing">
+          <thead><tr><th>Move</th><th>Timing</th><th>Easing</th></tr></thead>
+          <tbody>
+            <tr><td>Typing</td><td>45 ms a character, ± 20 ms; 280 ms after a comma or full stop</td><td>—</td></tr>
+            <tr><td>Cursor blink</td><td><code>--dur-blink</code> (1 s), on/off</td><td><code>steps(2)</code></td></tr>
+            <tr><td>Intro leaves</td><td>0.7 s, after a 2.2 s hold</td><td><code>ease-in</code>, rising 18 px</td></tr>
+            <tr><td>Ground row</td><td>each dot 0.28 s, 25 ms apart</td><td><code>cubic-bezier(.3, 1.6, .5, 1)</code> (a small overshoot)</td></tr>
+            <tr><td>Bars rise</td><td>70 ms between bars, 60 ms between dots</td><td>same</td></tr>
+            <tr><td>The tool appears</td><td>fade 0.6 s</td><td><code>ease-out</code></td></tr>
+            <tr><td>Interface</td><td><code>--dur-fast</code> 120 ms, <code>--dur-med</code> 200 ms, <code>--dur-slow</code> 320 ms</td><td><code>--ease-standard</code>, <code>--ease-out</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Reduced motion</h3>
+      <p>Under <code>prefers-reduced-motion: reduce</code>, nothing moves: the line appears whole, the cursor stands still, and the ground shows the finished tool. Motion is never the only way something is said. (This page follows that setting.)</p>
+    </section>
+
+    <!-- 8 ============================================================ -->
+    <section id="companion">
+      <p class="eyebrow">08 · The Companion</p>
+      <h2>The Companion</h2>
+      <p>The mascot: warm hardware with a pencil for a curl. It is a friend for the quiet places, and it is not the logo.</p>
+      <div class="grid g2 companion">
+        <div class="desk-ground">
+          <svg width="140" height="140" viewBox="0 0 120 120" fill="none" role="img" aria-label="The Companion">
+            <rect x="29" y="35" width="66" height="60" rx="18" fill="var(--accent-surface)" />
+            <g filter="url(#pencil-tooth)">
+              <rect x="24" y="30" width="72" height="64" rx="18" stroke="var(--ink)" stroke-width="4.2" fill="var(--surface)"/>
+              <rect x="33" y="40" width="54" height="36" rx="9" stroke="var(--ink-secondary)" stroke-width="2" fill="var(--surface-sunken)"/>
+              <circle cx="48" cy="58" r="4.5" fill="var(--ink)"/>
+              <path d="M67 58 H77 M72 53 V63" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+              <path d="M55 66 Q60 70 65 66" stroke="var(--ink-secondary)" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M38 94 V100 M82 94 V100" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+              <path d="M60 30 C60 15, 80 13, 83 22 C85 28, 72 30, 69 23" stroke="var(--accent)" stroke-width="3.8" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <span class="note-hand">warm hardware</span>
+        </div>
+        <div class="desk-ground">
+          <svg width="56" height="56" viewBox="0 0 120 120" fill="none" role="img" aria-label="The Companion, winking">
+            <g filter="url(#pencil-tooth)">
+              <rect x="24" y="30" width="72" height="64" rx="18" stroke="var(--ink)" stroke-width="5" fill="var(--surface)"/>
+              <rect x="33" y="40" width="54" height="36" rx="9" stroke="var(--ink-secondary)" stroke-width="2.4" fill="var(--surface-sunken)"/>
+              <path d="M44 58 H52" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+              <path d="M67 58 H77 M72 53 V63" stroke="var(--accent)" stroke-width="3.4" stroke-linecap="round"/>
+              <path d="M60 30 C60 15, 80 13, 83 22 C85 28, 72 30, 69 23" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <span class="muted small">Nothing on this desk yet. Say what you’d like to make.</span>
+          <span class="note-hand">empty desk, one eye winking</span>
+        </div>
+      </div>
+      <div class="yesno" style="margin-top: var(--space-6)">
+        <div class="yes card"><h4>Where it appears</h4><ul class="plain small" style="margin-bottom:0"><li>Empty states — a desk with nothing on it yet</li><li>The About box</li><li>404 and other “nothing here” pages</li></ul></div>
+        <div class="nope card"><h4>Where it never appears</h4><ul class="plain small" style="margin-bottom:0"><li>Beside a person’s work — once there is something on the desk, it leaves</li><li>In place of, or locked up with, the logo</li><li>As the app icon or the file icon</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 9 ============================================================ -->
+    <section id="package">
+      <p class="eyebrow">09 · Using the package</p>
+      <h2>Using the package</h2>
+      <p>Everything on this page comes from <code>@abimo/brand</code>, plain files installed straight from git — no build step.</p>
+      <h4>Install</h4>
+<pre>npm i github:nicholasstephan/abimo-brand
+<span class="c"># pin a release</span>
+npm i github:nicholasstephan/abimo-brand#v0.1.0</pre>
+      <h4>Tokens and fonts</h4>
+<pre>@import "@abimo/brand/tokens.css";   <span class="c">/* colour, elevation, spacing, radii, motion */</span>
+@import "@abimo/brand/fonts.css";    <span class="c">/* Inter and Caveat, self-hosted */</span>
+
+body { background: var(--surface); color: var(--ink); font-family: "Inter", var(--font-ui); }
+.primary { background: var(--accent); color: var(--accent-ink); }</pre>
+      <h4>Light and dark</h4>
+<pre>&lt;html data-theme="light"&gt;   <span class="c">&lt;!-- or "dark"; light is the default --&gt;</span></pre>
+      <p class="small muted"><code>data-theme</code> also works on any element, to set one panel in the other theme, as this page does for its logo panels.</p>
+      <h4>Logos</h4>
+<pre>@abimo/brand/logo/mark-light.svg      mark-dark.svg      mark-mono.svg
+@abimo/brand/logo/tile-light.svg      tile-dark.svg
+@abimo/brand/logo/wordmark-light.svg  wordmark-dark.svg</pre>
+      <p class="small muted">Use <code>-light</code> files on light grounds and <code>-dark</code> on dark. Inline <code>mark-mono.svg</code> so it takes <code>currentColor</code>. Regenerate the logos with <code>node scripts/logos.mjs</code>; never edit them by hand.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>
+      <img class="for-light" src="../logo/wordmark-light.svg" alt="abimo">
+      <img class="for-dark" src="../logo/wordmark-dark.svg" alt="abimo">
+    </span>
+    <span>Abimo — from the Latin <i>ab imo</i>, “from the ground up.”</span>
+    <span>© 2026 Abimo</span>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      var root = document.documentElement;
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      // ---- Theme switch: follows the OS until the reader picks one -------
+      var toggle = document.getElementById("theme-toggle");
+      function label() { toggle.textContent = root.dataset.theme === "dark" ? "Light" : "Dark"; }
+      toggle.addEventListener("click", function () {
+        root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+        try { sessionStorage.setItem("abimo-theme", root.dataset.theme); } catch (e) {}
+        label();
+      });
+      var scheme = window.matchMedia("(prefers-color-scheme: dark)");
+      function followOS() {
+        var chosen = null;
+        try { chosen = sessionStorage.getItem("abimo-theme"); } catch (e) {}
+        if (!chosen) { root.dataset.theme = scheme.matches ? "dark" : "light"; label(); }
+      }
+      if (scheme.addEventListener) scheme.addEventListener("change", followOS);
+      label();
+
+      // ---- Nav: mark the section in view ---------------------------------
+      var links = Array.prototype.slice.call(document.querySelectorAll(".nav ol a"));
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            links.forEach(function (a) { a.classList.toggle("here", a.getAttribute("href") === "#" + e.target.id); });
+          });
+        }, { rootMargin: "-40% 0px -55% 0px" });
+        document.querySelectorAll("main section").forEach(function (s) { io.observe(s); });
+      }
+
+      // ---- Downloads -------------------------------------------------------
+      var LOGOS = [
+        ["mark-light.svg", "light"], ["mark-dark.svg", "dark"], ["mark-mono.svg", "light"],
+        ["tile-light.svg", "light"], ["tile-dark.svg", "dark"],
+        ["wordmark-light.svg", "light"], ["wordmark-dark.svg", "dark"]
+      ];
+      document.getElementById("downloads").innerHTML = LOGOS.map(function (l) {
+        return '<li><a href="../logo/' + l[0] + '" download>' +
+          '<span class="thumb" data-theme="' + l[1] + '" style="background: var(--surface); box-shadow: inset 0 0 0 1px var(--line)">' +
+          '<img src="../logo/' + l[0] + '" alt=""></span><code>' + l[0] + '</code></a></li>';
+      }).join("");
+
+      // ---- Colour: read every value from tokens.css, at runtime ------------
+      var GROUPS = [
+        ["Surfaces", [
+          ["--surface", "Surface", "The plane everything sits on."],
+          ["--surface-sunken", "Sunken", "Wells and grounds, under the plane."],
+          ["--surface-raised", "Raised", "Cards and panels, with a shadow."],
+          ["--surface-overlay", "Overlay", "Popovers and sheets, with a deep shadow."]
+        ]],
+        ["Ink", [
+          ["--ink", "Ink", "Words, the mark, graphite.", "text"],
+          ["--ink-secondary", "Ink secondary", "Supporting text.", "text"],
+          ["--ink-tertiary", "Ink tertiary", "Hints, meta, captions.", "text"],
+          ["--ink-faint", "Ink faint", "Disabled, the dot grid.", "text"],
+          ["--line", "Line", "Hairlines and card borders."]
+        ]],
+        ["Accent — the core", [
+          ["--accent", "Accent", "The core, the cursor, the one primary action.", "text"],
+          ["--accent-hover", "Accent hover", "A pressed or hovered primary."],
+          ["--accent-ink", "Ink on accent", "Text on an accent fill.", "on-accent"],
+          ["--accent-surface", "Accent wash", "A selection, a quiet highlight."]
+        ]],
+        ["Status — meaning only", [
+          ["--ok", "OK", "Done, connected, saved.", "text"],
+          ["--warn", "Warn", "Gold, never orange.", "text"],
+          ["--danger", "Danger", "Failed, destructive.", "text"],
+          ["--ok-surface", "OK wash", "Behind an OK message."],
+          ["--warn-surface", "Warn wash", "Behind a warning."],
+          ["--danger-surface", "Danger wash", "Behind an error."]
+        ]]
+      ];
+      var probes = { light: document.getElementById("token-probe-light"), dark: document.getElementById("token-probe-dark") };
+      function token(theme, name) { return getComputedStyle(probes[theme]).getPropertyValue(name).trim(); }
+      function rgb(hex) {
+        var h = hex.replace("#", "");
+        if (h.length === 3) h = h.split("").map(function (c) { return c + c; }).join("");
+        if (!/^[0-9a-f]{6}$/i.test(h)) return null;
+        return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16) / 255; });
+      }
+      function luminance(c) {
+        var l = c.map(function (v) { return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+        return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2];
+      }
+      function contrast(a, b) {
+        var x = rgb(a), y = rgb(b);
+        if (!x || !y) return null;
+        var la = luminance(x), lb = luminance(y);
+        return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+      }
+      function cell(theme, role) {
+        var name = role[0], kind = role[3], value = token(theme, name), ratio = null, against = "";
+        if (kind === "text") { ratio = contrast(value, token(theme, "--surface")); against = "on --surface"; }
+        if (kind === "on-accent") { ratio = contrast(value, token(theme, "--accent")); against = "on --accent"; }
+        var chip = kind === "on-accent"
+          ? '<span class="chip aa" style="background: var(--accent); color: var(' + name + ')">Aa</span>'
+          : '<span class="chip" style="background: var(' + name + ')"></span>';
+        var r = ratio === null ? "" : '<span class="ratio">' + ratio.toFixed(2) + ':1 ' + against +
+          (ratio >= 4.5 ? '<span class="flag ok">text AA</span>' : '<span class="flag fill">fill only</span>') + '</span>';
+        return '<div class="sw" data-theme="' + theme + '">' + chip +
+          '<span><span class="theme">' + theme + '</span><br><span class="hex" data-token="' + name + '" data-for="' + theme + '">' +
+          value + '</span>' + r + '</span></div>';
+      }
+      document.getElementById("swatches").innerHTML = GROUPS.map(function (g) {
+        return '<div class="swatch-group"><h3>' + g[0] + '</h3><div class="swatch-rows">' + g[1].map(function (role) {
+          return '<div class="swatch-row"><div class="role"><b>' + role[1] + '</b><code>' + role[0] + '</code><span>' + role[2] + '</span></div>' +
+            cell("light", role) + cell("dark", role) + '</div>';
+        }).join("") + '</div></div>';
+      }).join("");
+
+      // ---- Motion: the typed line ------------------------------------------
+      var LINES = ["Start with an empty desk.", "Build the tools your work needs.", "Bring the AI you already pay for."];
+      var lineIndex = 0, typingTimer = null;
+      var textEl = document.getElementById("typed-text"), cursorEl = document.getElementById("typed-cursor");
+      function typeLine(line) {
+        clearTimeout(typingTimer);
+        document.getElementById("typed-label").textContent = line;
+        if (reduce.matches) { textEl.textContent = line; cursorEl.classList.add("idle"); return; }
+        textEl.textContent = ""; cursorEl.classList.remove("idle");
+        var i = 0;
+        (function next() {
+          if (i >= line.length) { cursorEl.classList.add("idle"); return; }
+          var ch = line.charAt(i++);
+          textEl.textContent += ch;
+          var wait = 45 + Math.round((Math.random() * 2 - 1) * 20) + (/[,.]/.test(ch) ? 280 : 0);
+          typingTimer = setTimeout(next, wait);
+        })();
+      }
+      document.getElementById("typed-replay").addEventListener("click", function () {
+        lineIndex = (lineIndex + 1) % LINES.length;
+        typeLine(LINES[lineIndex]);
+      });
+      setTimeout(function () { typeLine(LINES[0]); }, 400);
+
+      // ---- Motion: from the ground up ----------------------------------------
+      function buildGround() {
+        var W = 960, H = 540, G = 24, at = function (n) { return 12 + G * n; };
+        var cols = Math.floor(W / G), rows = Math.floor(H / G);
+        var bars = [3, 4, 3, 5, 6, 5, 7, 8, 7, 9, 10, 12], n = bars.length;
+        var ground = rows - 5, start = Math.round(cols / 2 - n + 1), top = ground - Math.max.apply(null, bars) - 3;
+        var cx0 = at(start - 2) - 6, cx1 = at(start + 2 * n) + 6, cy0 = at(top) - 6, cy1 = at(ground + 2) - 6;
+        var out =
+          '<rect class="g g-fade" style="animation-delay:4.4s" x="' + cx0 + '" y="' + cy0 + '" width="' + (cx1 - cx0) + '" height="' + (cy1 - cy0) + '" rx="18" fill="var(--surface-raised)" stroke="var(--line)"/>' +
+          '<text class="g g-fade" style="animation-delay:4.9s" x="' + (cx0 + 26) + '" y="' + (cy0 + 36) + '" font-family="Inter" font-weight="600" font-size="19" fill="var(--ink)">Morning numbers</text>' +
+          '<text class="g g-fade" style="animation-delay:5.1s" x="' + (cx0 + 26) + '" y="' + (cy0 + 56) + '" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="var(--ink-tertiary)">twelve weeks · updated 07:00</text>' +
+          '<text class="g g-fade" style="animation-delay:5.1s" x="' + (cx1 - 26) + '" y="' + (cy0 + 36) + '" text-anchor="end" font-family="Inter" font-weight="600" font-size="19" fill="var(--accent)">+12%</text>';
+        for (var c = start - 1; c <= start + 2 * n - 2; c++)
+          out += '<circle class="g g-dot" style="animation-delay:' + (2.7 + (c - start) * 0.025).toFixed(3) + 's" cx="' + at(c) + '" cy="' + at(ground) + '" r="3" fill="var(--ink)"/>';
+        bars.forEach(function (h, i) {
+          for (var k = 1; k <= h; k++)
+            out += '<circle class="g g-dot" style="animation-delay:' + (3.2 + i * 0.07 + k * 0.06).toFixed(3) + 's" cx="' + at(start + 2 * i) + '" cy="' + at(ground - k) + '" r="6" fill="' + (i === n - 1 ? "var(--accent)" : "var(--ink)") + '"/>';
+        });
+        out += '<text class="g g-fade" style="animation-delay:5.7s" x="' + (cx1 - 10) + '" y="' + (cy1 + 34) + '" text-anchor="end" font-family="Caveat, cursive" font-weight="700" font-size="24" fill="var(--accent)" transform="rotate(-2 ' + cx1 + ' ' + (cy1 + 30) + ')">↑ built from the desk itself</text>';
+        document.getElementById("ground-svg").innerHTML = out;
+      }
+      var groundEl = document.getElementById("ground");
+      function playGround() {
+        if (reduce.matches) { groundEl.classList.remove("play"); groundEl.classList.add("still"); return; }
+        groundEl.classList.remove("still", "play"); void groundEl.offsetWidth; groundEl.classList.add("play");
+      }
+      buildGround();
+      document.getElementById("ground-replay").addEventListener("click", playGround);
+      if ("IntersectionObserver" in window) {
+        var played = false;
+        new IntersectionObserver(function (e) {
+          if (e[0].isIntersecting && !played) { played = true; playGround(); }
+        }, { threshold: 0.4 }).observe(groundEl);
+      } else { playGround(); }
+    })();
+  </script>
+</body>
+</html>

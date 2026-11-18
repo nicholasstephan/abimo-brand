@@ -9,16 +9,20 @@
     "./fonts.css": "./fonts.css",
     "./fonts/*": "./fonts/*",
     "./logo/*": "./logo/*",
-    "./guidelines/*": "./guidelines/*"
+    "./guidelines/*": "./guidelines/*",
+    "./marks/*": "./marks/*"
   },
   "files": [
     "tokens.css",
     "fonts.css",
     "fonts",
     "logo",
-    "guidelines"
+    "guidelines",
+    "marks"
   ],
   "scripts": {
-    "logos": "node scripts/logos.mjs"
+    "logos": "node scripts/logos.mjs",
+    "marks": "node scripts/marks.mjs",
+    "test": "node --test \"marks/*.test.js\""
   }
 }

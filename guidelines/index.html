@@ -431,7 +431,7 @@
     <section id="logo">
       <p class="eyebrow">03 · Logo</p>
       <h2>Logo</h2>
-      <p>Three pieces, one geometry. The mark is the wordmark’s first letter alone: a bowl of radius 24 with a stem tangent to it, stroke 10, and the orange core at its centre. Every letter of the wordmark is built from that circle and stem.</p>
+      <p>Three pieces, one geometry, and a lockup for the app. The mark is the wordmark’s first letter alone: a bowl of radius 24 with a stem tangent to it, stroke 10, and the orange core at its centre. Every letter of the wordmark is built from that circle and stem.</p>
 
       <h3>The mark</h3>
       <div class="logo-pair">
@@ -475,6 +475,13 @@
         <div data-theme="dark"><div class="art"><img src="../logo/wordmark-dark.svg" alt="abimo wordmark, dark" style="height:56px; width:auto"></div><span class="cap">wordmark-dark.svg · on dark</span></div>
       </div>
       <p class="muted small" style="margin-top: var(--space-3)">Stroke 9, round caps. The bowls of a, b and o are circles of radius 24; the b’s ascender ends level with the top of the i’s dot. Spacing is optical, edge to edge: a–b 14, b–i 8, i–m 13, m–o 10. Only the a carries the orange core.</p>
+
+      <h3>The “abimo Desk” lockup</h3>
+      <div class="logo-pair">
+        <div data-theme="light"><div class="art"><img src="../logo/lockup-light.svg" alt="abimo Desk lockup, light" style="height:56px; width:auto; max-width:100%"></div><span class="cap">lockup-light.svg · on light</span></div>
+        <div data-theme="dark"><div class="art"><img src="../logo/lockup-dark.svg" alt="abimo Desk lockup, dark" style="height:56px; width:auto; max-width:100%"></div><span class="cap">lockup-dark.svg · on dark</span></div>
+      </div>
+      <p class="muted small" style="margin-top: var(--space-3)">The app’s name: the drawn wordmark, then <em>Desk</em> in Inter Light (weight 300, display optical size), outlined to paths so it needs no font. Desk sits on the wordmark’s baseline and its cap height equals the b’s ascender; the gap is Inter’s own word space at that size. <code>lockup-mono.svg</code> takes <code>currentColor</code>.</p>
 
       <h3>Clear space</h3>
       <p>Keep a margin of at least <strong>the core’s diameter</strong> on every side, measured at the size the logo is drawn — about a quarter of the mark’s height, and a fifth of the wordmark’s. Nothing else (text, edges, other logos) enters it.</p>
@@ -527,9 +534,11 @@
         <div class="dont"><div class="stage" data-theme="light"><span class="d-font">abimo</span></div><p><b>Set it in a font.</b> The wordmark is drawn, not typed.</p></div>
       </div>
 
+      <h3>Use by others</h3>
+      <p>The Abimo name and every logo here (the mark, the tile, the wordmark and the lockup) are trademarks, all rights reserved; they are not under the MIT licence that covers the package’s code and tokens. Anyone may use them <strong>unaltered</strong> to refer to Abimo or to link to it. Not altered in any of the ways above, not to suggest that Abimo made, sponsors or endorses something, and never in another product’s name, logo or icon. The full terms are in <code>TRADEMARKS.md</code>.</p>
+
       <h3>Download</h3>
       <ul class="downloads" id="downloads"></ul>
-      <p class="muted small" style="margin-top: var(--space-3)">The “abimo Desk” lockup (the wordmark with <em>Desk</em> in Inter Light) is still to come.</p>
     </section>
 
     <!-- 4 ============================================================ -->
@@ -556,7 +565,7 @@
         </div>
       </div>
 
-      <p class="small muted">Contrast is computed in the page (WCAG 2.x): text roles against <code>--surface</code>, <code>--accent-ink</code> against <code>--accent</code>. Under 4.5:1 is marked <span class="flag fill">fill only</span>: use it for fills, hairlines and icons beside a label, never for words.</p>
+      <p class="small muted">Contrast is computed in the page (WCAG 2.x): text roles against <code>--surface</code>, the inks also against the other ground text sits on (<code>--surface-sunken</code> in light, <code>--surface-raised</code> in dark), <code>--accent-ink</code> against <code>--accent</code>, and <code>--accent</code> against its wash, <code>--accent-surface</code>. Under 4.5:1 is marked <span class="flag fill">fill only</span>: use it for fills, hairlines and icons beside a label, never for words.</p>
       <div id="swatches"></div>
       <div id="token-probe-light" data-theme="light" hidden></div>
       <div id="token-probe-dark" data-theme="dark" hidden></div>
@@ -828,8 +837,9 @@ body { background: var(--surface); color: var(--ink); font-family: "Inter", var(
       <h4>Logos</h4>
 <pre>@abimo/brand/logo/mark-light.svg      mark-dark.svg      mark-mono.svg
 @abimo/brand/logo/tile-light.svg      tile-dark.svg
-@abimo/brand/logo/wordmark-light.svg  wordmark-dark.svg</pre>
-      <p class="small muted">Use <code>-light</code> files on light grounds and <code>-dark</code> on dark. Inline <code>mark-mono.svg</code> so it takes <code>currentColor</code>. Regenerate the logos with <code>node scripts/logos.mjs</code>; never edit them by hand.</p>
+@abimo/brand/logo/wordmark-light.svg  wordmark-dark.svg
+@abimo/brand/logo/lockup-light.svg    lockup-dark.svg    lockup-mono.svg</pre>
+      <p class="small muted">Use <code>-light</code> files on light grounds and <code>-dark</code> on dark. Inline <code>mark-mono.svg</code> and <code>lockup-mono.svg</code> so they take <code>currentColor</code>. Regenerate the logos with <code>node scripts/logos.mjs</code>; never edit them by hand.</p>
       <h4>Pencil marks</h4>
 <pre>import { drawMark, markSVG } from "@abimo/brand/marks/marks.js";        <span class="c">// path data, no DOM</span>
 import { drawMarkOn, placeNote } from "@abimo/brand/marks/draw.js";     <span class="c">// on a page, drawn on</span>
@@ -890,7 +900,8 @@ await drawMarkOn(el, { type: "curvedArrow", points: [[140, 60], [300, 180]], see
       var LOGOS = [
         ["mark-light.svg", "light"], ["mark-dark.svg", "dark"], ["mark-mono.svg", "light"],
         ["tile-light.svg", "light"], ["tile-dark.svg", "dark"],
-        ["wordmark-light.svg", "light"], ["wordmark-dark.svg", "dark"]
+        ["wordmark-light.svg", "light"], ["wordmark-dark.svg", "dark"],
+        ["lockup-light.svg", "light"], ["lockup-dark.svg", "dark"], ["lockup-mono.svg", "light"]
       ];
       document.getElementById("downloads").innerHTML = LOGOS.map(function (l) {
         return '<li><a href="../logo/' + l[0] + '" download>' +
@@ -899,6 +910,9 @@ await drawMarkOn(el, { type: "curvedArrow", points: [[140, 60], [300, 180]], see
       }).join("");
 
       // ---- Colour: read every value from tokens.css, at runtime ------------
+      // The other ground text sits on in each theme: the sunken well in light,
+      // raised cards in dark. Ink roles are checked on it as well as on --surface.
+      var WELL = { light: "--surface-sunken", dark: "--surface-raised" };
       var GROUPS = [
         ["Surfaces", [
           ["--surface", "Surface", "The plane everything sits on."],
@@ -907,9 +921,9 @@ await drawMarkOn(el, { type: "curvedArrow", points: [[140, 60], [300, 180]], see
           ["--surface-overlay", "Overlay", "Popovers and sheets, with a deep shadow."]
         ]],
         ["Ink", [
-          ["--ink", "Ink", "Words, the mark, graphite.", "text"],
-          ["--ink-secondary", "Ink secondary", "Supporting text.", "text"],
-          ["--ink-tertiary", "Ink tertiary", "Hints, meta, captions.", "text"],
+          ["--ink", "Ink", "Words, the mark, graphite.", "text", WELL],
+          ["--ink-secondary", "Ink secondary", "Supporting text.", "text", WELL],
+          ["--ink-tertiary", "Ink tertiary", "Hints, meta, captions.", "text", WELL],
           ["--ink-faint", "Ink faint", "Disabled, the dot grid.", "text"],
           ["--line", "Line", "Hairlines and card borders."]
         ]],
@@ -917,7 +931,7 @@ await drawMarkOn(el, { type: "curvedArrow", points: [[140, 60], [300, 180]], see
           ["--accent", "Accent", "The core, the cursor, the one primary action.", "text"],
           ["--accent-hover", "Accent hover", "A pressed or hovered primary."],
           ["--accent-ink", "Ink on accent", "Text on an accent fill.", "on-accent"],
-          ["--accent-surface", "Accent wash", "A selection, a quiet highlight."]
+          ["--accent-surface", "Accent wash", "A selection, a quiet highlight; accent text sits on it.", "under-accent"]
         ]],
         ["Status — meaning only", [
           ["--ok", "OK", "Done, connected, saved.", "text"],
@@ -946,15 +960,27 @@ await drawMarkOn(el, { type: "curvedArrow", points: [[140, 60], [300, 180]], see
         var la = luminance(x), lb = luminance(y);
         return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
       }
+      function verdict(ratio, against) {
+        return '<span class="ratio">' + ratio.toFixed(2) + ':1 ' + against +
+          (ratio >= 4.5 ? '<span class="flag ok">text AA</span>' : '<span class="flag fill">fill only</span>') + '</span>';
+      }
       function cell(theme, role) {
-        var name = role[0], kind = role[3], value = token(theme, name), ratio = null, against = "";
-        if (kind === "text") { ratio = contrast(value, token(theme, "--surface")); against = "on --surface"; }
-        if (kind === "on-accent") { ratio = contrast(value, token(theme, "--accent")); against = "on --accent"; }
+        var name = role[0], kind = role[3], value = token(theme, name), checks = [];
+        if (kind === "text") {
+          checks.push([value, "--surface"]);
+          if (role[4]) checks.push([value, role[4][theme]]);
+        }
+        if (kind === "on-accent") checks.push([value, "--accent"]);
+        if (kind === "under-accent") checks.push([token(theme, "--accent"), name, "--accent on " + name]);
         var chip = kind === "on-accent"
           ? '<span class="chip aa" style="background: var(--accent); color: var(' + name + ')">Aa</span>'
+          : kind === "under-accent"
+          ? '<span class="chip aa" style="background: var(' + name + '); color: var(--accent)">Aa</span>'
           : '<span class="chip" style="background: var(' + name + ')"></span>';
-        var r = ratio === null ? "" : '<span class="ratio">' + ratio.toFixed(2) + ':1 ' + against +
-          (ratio >= 4.5 ? '<span class="flag ok">text AA</span>' : '<span class="flag fill">fill only</span>') + '</span>';
+        var r = checks.map(function (c) {
+          var ground = c[1] === name ? value : token(theme, c[1]), ratio = contrast(c[0], ground);
+          return ratio === null ? "" : verdict(ratio, c[2] || "on " + c[1]);
+        }).join("");
         return '<div class="sw" data-theme="' + theme + '">' + chip +
           '<span><span class="theme">' + theme + '</span><br><span class="hex" data-token="' + name + '" data-for="' + theme + '">' +
           value + '</span>' + r + '</span></div>';

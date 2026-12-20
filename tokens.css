@@ -6,6 +6,9 @@
    design/tokens.css (rev 3), under the same custom-property
    names, so the app can import this file and drop its own copies
    without renaming anything.
+   Exception: --ink-tertiary (both themes) and the light
+   --accent-surface were changed here for WCAG AA text contrast
+   (4.5:1) and are ahead of the app's copies.
 
    Set data-theme="light" | "dark" on <html>; light is the default.
 
@@ -32,7 +35,7 @@
   /* -- Ink (charcoal, warm-neutral) ---------------------------- */
   --ink:            #211f1c;
   --ink-secondary:  #5b5751;
-  --ink-tertiary:   #908b83;
+  --ink-tertiary:   #736f69;   /* 4.99:1 on surface, 4.62:1 on sunken */
   --ink-faint:      #cdc9c2;
   --line:           #eae7e2;   /* hairlines, card borders */
 
@@ -42,7 +45,7 @@
   --accent:         #cd4800;
   --accent-hover:   #c04a05;
   --accent-ink:     #ffffff;
-  --accent-surface: #fdefe4;   /* tinted wash */
+  --accent-surface: #fffbf7;   /* tinted wash; --accent on it is 4.51:1 */
 
   /* -- Status (semantic only — never decorative) ----------------
      warn is GOLD, not amber-orange: it must never read as accent. */
@@ -77,7 +80,7 @@
 
   --ink:            #f3f1ed;
   --ink-secondary:  #aca7a0;
-  --ink-tertiary:   #78736c;
+  --ink-tertiary:   #8e8984;   /* 5.27:1 on surface, 4.64:1 on raised */
   --ink-faint:      #4a4640;
   --line:           #34312c;
 

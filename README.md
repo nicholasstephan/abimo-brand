@@ -41,7 +41,7 @@ default. Then use the custom properties (`var(--surface)`, `var(--ink)`,
 
 Logos are files: `@abimo/brand/logo/mark-light.svg`, and so on. Pick the
 `-light` file on a light surface and `-dark` on a dark one. `mark-mono.svg`
-takes `currentColor`, for one-colour use (inline it so it inherits the
+and `lockup-mono.svg` take `currentColor`, for one-colour use (inline it so it inherits the
 colour).
 
 ## Pencil marks
@@ -132,7 +132,7 @@ Commit what it writes, and never edit the files by hand.
 
 | File | What it is |
 |---|---|
-| `tokens.css` | The brand tokens, light and dark: surfaces, ink, line, accent, status colours, shadows, focus ring, font stacks, display text sizes, spacing, radii, motion. Values and names are the app's own (`design/tokens.css`), so the app can import this and drop its copies. The app layers its desktop density (`--control-height`, the 11–17px UI text sizes) and its chrome-only tokens on top. |
+| `tokens.css` | The brand tokens, light and dark: surfaces, ink, line, accent, status colours, shadows, focus ring, font stacks, display text sizes, spacing, radii, motion. Values and names are the app's own (`design/tokens.css`), so the app can import this and drop its copies, except that `--ink-tertiary` (both themes) and the light `--accent-surface` have since been changed here to meet WCAG AA text contrast (4.5:1) and are ahead of the app's copies. The app layers its desktop density (`--control-height`, the 11–17px UI text sizes) and its chrome-only tokens on top. |
 | `fonts.css` | `@font-face` rules for the fonts below, with relative URLs. |
 | `fonts/inter/` | Inter 4.1 variable, roman and italic (woff2), from the rsms/inter release, with `OFL.txt`. |
 | `fonts/caveat/` | Caveat 600 and 700 (woff2, latin and latin-ext subsets), from Fontsource 5.3.0, with `OFL.txt` from google/fonts. |
@@ -140,13 +140,18 @@ Commit what it writes, and never edit the files by hand.
 | `logo/mark-mono.svg` | The mark in `currentColor`. |
 | `logo/tile-{light,dark}.svg` | The mark knocked out of a rounded square (the app icon / file tile). |
 | `logo/wordmark-{light,dark}.svg` | The drawn wordmark, "abimo". |
+| `logo/lockup-{light,dark}.svg` | The "abimo Desk" lockup: the wordmark, then *Desk* in Inter Light outlined to paths, its cap height matched to the b's ascender. |
+| `logo/lockup-mono.svg` | The lockup in `currentColor`. |
 | `marks/marks.js` | The pencil-mark generator: points, settings and a seed in, SVG path data out. No DOM, no dependencies. |
 | `marks/draw.js` | Draws pencil marks and Caveat notes into a page's SVG, with the draw-on motion. |
 | `marks/marks.test.js` | Tests for `marks.js` (`npm test`, Node's built-in runner), including fixtures from the lab the marks were tuned in. |
 | `marks/svg/<mark>-{light,dark,mono}.svg` | Each of the eight pencil marks as a standalone SVG: the light or dark accent, or `currentColor`. |
-| `scripts/logos.mjs` | Writes everything in `logo/`. |
+| `scripts/logos.mjs` | Writes everything in `logo/` (`npm run logos`). |
+| `package-lock.json` | Pins the one dev dependency, `fontkit`, which `scripts/logos.mjs` uses to read Inter's outlines. Nothing that ships depends on it. |
 | `scripts/marks.mjs` | Writes everything in `marks/svg/` (`npm run marks`). |
 | `guidelines/index.html` | The brand guidelines: the reference for anything made for Abimo. One self-contained page that uses only this package's files (`../tokens.css`, `../fonts.css`, `../logo/`, `../marks/svg/`), reads its colour swatches from `tokens.css` at runtime, and works from `file://`. |
+| `LICENSE` | The MIT licence, for the code and tokens (see Licences). |
+| `TRADEMARKS.md` | The terms for the Abimo name and the logos: trademarks, all rights reserved. |
 
 ## Regenerate the logos
 
@@ -159,15 +164,24 @@ symbols and `drawnWord()` in `ideas.html`, which stays in the archive repo
 under `design/abimo brand/`) and the theme colours from `tokens.css`. The output is deterministic: run on unchanged sources, it
 leaves `git status` clean. Commit what it writes.
 
-## To do
-
-- The **"abimo Desk" lockup** (the wordmark with *Desk* in Inter Light, cap
-  height matched to the b's ascender). It needs Inter's glyphs outlined to
-  paths so the SVG doesn't depend on an installed font, so it isn't here yet.
+The lockup's *Desk* is outlined from `fonts/inter/InterVariable.woff2` with
+[fontkit](https://github.com/foliojs/fontkit), a dev dependency, so run
+`npm install` once before regenerating. It is a tool for the script only:
+the package ships no code that needs it, and nothing is built on install.
 
 ## Licences
 
+- **Code and tokens**: MIT (`LICENSE`), © Nicholas Stephan. That covers
+  `tokens.css`, `fonts.css`, `marks/` (with the generated `marks/svg/`),
+  `scripts/` and the code of `guidelines/`.
 - **Fonts**: Inter and Caveat are under the SIL Open Font License 1.1. The
   licence text sits beside each family (`fonts/*/OFL.txt`).
-- **Logos and the Abimo name**: Abimo's marks. Licence: **TBD**, to be decided
-  by the owner.
+- **Logos and the Abimo name**: the mark, the tile, the wordmark, the
+  lockup (everything in `logo/`) and the name "Abimo" are trademarks, all
+  rights reserved, and are **not** under the MIT licence. They may be used
+  unaltered to refer to Abimo or link to it; not altered, not to suggest
+  endorsement, and not in another product's name or logo. The terms are in
+  [`TRADEMARKS.md`](TRADEMARKS.md).
+
+`package.json` gives `"license": "MIT AND OFL-1.1"`: the two licences the
+shipped files carry. The trademark terms sit beside them, not inside them.

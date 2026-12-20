@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Abimo's brand: design tokens, self-hosted fonts and logos, as plain files.",
+  "license": "MIT AND OFL-1.1",
   "type": "module",
   "exports": {
     "./tokens.css": "./tokens.css",
@@ -18,11 +19,15 @@
     "fonts",
     "logo",
     "guidelines",
-    "marks"
+    "marks",
+    "TRADEMARKS.md"
   ],
   "scripts": {
     "logos": "node scripts/logos.mjs",
     "marks": "node scripts/marks.mjs",
     "test": "node --test \"marks/*.test.js\""
+  },
+  "devDependencies": {
+    "fontkit": "^3.1.1"
   }
 }

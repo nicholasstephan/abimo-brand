@@ -132,7 +132,7 @@ Commit what it writes, and never edit the files by hand.
 
 | File | What it is |
 |---|---|
-| `tokens.css` | The brand tokens, light and dark: surfaces, ink, line, accent, status colours, shadows, focus ring, font stacks, display text sizes, spacing, radii, motion. Values and names are the app's own (`design/tokens.css`), so the app can import this and drop its copies, except that `--ink-tertiary` (both themes) and the light `--accent-surface` have since been changed here to meet WCAG AA text contrast (4.5:1) and are ahead of the app's copies. The app layers its desktop density (`--control-height`, the 11–17px UI text sizes) and its chrome-only tokens on top. |
+| `tokens.css` | The brand tokens, light and dark: surfaces, ink, line, accent, status colours, shadows, focus ring, font stacks, display text sizes, spacing, radii, motion. Values and names are the app's own (`design/tokens.css`), so the app can import this and drop its copies, except that `--ink-tertiary` (both themes) was raised to meet WCAG AA text contrast (4.5:1), the light `--accent-surface` was set to the sunken well's lightness (words on it are ink, never orange), and `--accent-line`, the wash's hairline, was added. The app layers its desktop density (`--control-height`, the 11–17px UI text sizes) and its chrome-only tokens on top. |
 | `fonts.css` | `@font-face` rules for the fonts below, with relative URLs. |
 | `fonts/inter/` | Inter 4.1 variable, roman and italic (woff2), from the rsms/inter release, with `OFL.txt`. |
 | `fonts/caveat/` | Caveat 600 and 700 (woff2, latin and latin-ext subsets), from Fontsource 5.3.0, with `OFL.txt` from google/fonts. |

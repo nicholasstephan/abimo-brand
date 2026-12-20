@@ -550,7 +550,7 @@
       <div class="grid g2" style="margin-bottom: var(--space-7)">
         <div class="card">
           <h4>Orange is the core, used sparingly</h4>
-          <p>The mark’s centre, the typing cursor, one highlight on a page, or the one primary action on a screen. Never a large field: no orange backgrounds, banners or full-bleed panels. For a quiet highlight or a selection, use the wash (<code>--accent-surface</code>).</p>
+          <p>The mark’s centre, the typing cursor, one highlight on a page, or the one primary action on a screen. Never a large field: no orange backgrounds, banners or full-bleed panels. For a quiet highlight or a selection, use the wash (<code>--accent-surface</code>) with its hairline (<code>--accent-line</code>), and set words on it in ink.</p>
           <div class="ratio-bar" aria-hidden="true">
             <span style="flex: 62; background: var(--surface)"></span>
             <span style="flex: 20; background: var(--surface-sunken)"></span>
@@ -565,7 +565,7 @@
         </div>
       </div>
 
-      <p class="small muted">Contrast is computed in the page (WCAG 2.x): text roles against <code>--surface</code>, the inks also against the other ground text sits on (<code>--surface-sunken</code> in light, <code>--surface-raised</code> in dark), <code>--accent-ink</code> against <code>--accent</code>, and <code>--accent</code> against its wash, <code>--accent-surface</code>. Under 4.5:1 is marked <span class="flag fill">fill only</span>: use it for fills, hairlines and icons beside a label, never for words.</p>
+      <p class="small muted">Contrast is computed in the page (WCAG 2.x): text roles against <code>--surface</code>, the inks also against the other ground text sits on (<code>--surface-sunken</code> in light, <code>--surface-raised</code> in dark), <code>--accent-ink</code> against <code>--accent</code>, and <code>--ink</code> and <code>--accent</code> against the wash, <code>--accent-surface</code>: words on the wash are ink. Under 4.5:1 is marked <span class="flag fill">fill only</span>: use it for fills, hairlines and icons beside a label, never for words.</p>
       <div id="swatches"></div>
       <div id="token-probe-light" data-theme="light" hidden></div>
       <div id="token-probe-dark" data-theme="dark" hidden></div>
@@ -931,7 +931,8 @@ await drawMarkOn(el, { type: "curvedArrow", points: [[140, 60], [300, 180]], see
           ["--accent", "Accent", "The core, the cursor, the one primary action.", "text"],
           ["--accent-hover", "Accent hover", "A pressed or hovered primary."],
           ["--accent-ink", "Ink on accent", "Text on an accent fill.", "on-accent"],
-          ["--accent-surface", "Accent wash", "A selection, a quiet highlight; accent text sits on it.", "under-accent"]
+          ["--accent-surface", "Accent wash", "A selection, a quiet highlight. Words on it are ink, never orange.", "under-ink"],
+          ["--accent-line", "Accent line", "The hairline around the wash."]
         ]],
         ["Status — meaning only", [
           ["--ok", "OK", "Done, connected, saved.", "text"],
@@ -971,11 +972,14 @@ await drawMarkOn(el, { type: "curvedArrow", points: [[140, 60], [300, 180]], see
           if (role[4]) checks.push([value, role[4][theme]]);
         }
         if (kind === "on-accent") checks.push([value, "--accent"]);
-        if (kind === "under-accent") checks.push([token(theme, "--accent"), name, "--accent on " + name]);
+        if (kind === "under-ink") {
+          checks.push([token(theme, "--ink"), name, "--ink on " + name]);
+          checks.push([token(theme, "--accent"), name, "--accent on " + name]);
+        }
         var chip = kind === "on-accent"
           ? '<span class="chip aa" style="background: var(--accent); color: var(' + name + ')">Aa</span>'
-          : kind === "under-accent"
-          ? '<span class="chip aa" style="background: var(' + name + '); color: var(--accent)">Aa</span>'
+          : kind === "under-ink"
+          ? '<span class="chip aa" style="background: var(' + name + '); color: var(--ink); box-shadow: inset 0 0 0 1px var(--accent-line)">Aa</span>'
           : '<span class="chip" style="background: var(' + name + ')"></span>';
         var r = checks.map(function (c) {
           var ground = c[1] === name ? value : token(theme, c[1]), ratio = contrast(c[0], ground);

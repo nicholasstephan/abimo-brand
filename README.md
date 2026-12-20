@@ -21,10 +21,12 @@ npm i github:nicholasstephan/abimo-brand
 ```
 
 which writes `"@abimo/brand": "github:nicholasstephan/abimo-brand"` into
-`package.json`. Pin a release with a tag:
+`package.json`. Every Abimo product follows `main`; there are no release
+tags. The lockfile records the commit installed, so take the latest brand
+with:
 
 ```sh
-npm i github:nicholasstephan/abimo-brand#v0.1.0
+npm update @abimo/brand
 ```
 
 ## Use

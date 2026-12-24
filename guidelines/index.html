@@ -329,6 +329,79 @@
           overflow-x: auto; line-height: 1.55; margin: 0 0 var(--space-4); }
     pre .c { color: var(--ink-tertiary); }
 
+    /* -- Cards: proposal ---------------------------------------------
+       A comparison, not a rule. The three values below are proposed
+       tokens, not in ../tokens.css; they are defined here, for this
+       section alone, and listed under "Tokens this would add". */
+    #cards-proposal [data-theme="light"] {
+      --surface-card: #faf9f7;
+      --backdrop-dim: rgba(33,31,28,.32);
+      --backdrop-tint: rgba(247,246,244,.86);
+    }
+    #cards-proposal [data-theme="dark"] {
+      --surface-card: #23211e;
+      --backdrop-dim: rgba(0,0,0,.55);
+      --backdrop-tint: rgba(17,16,16,.78);
+    }
+    .cp-variant { margin-bottom: var(--space-6); }
+    .cp-variant h4 { display: flex; align-items: baseline; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-1); }
+    .cp-variant h4 .cp-tag { font: 500 11px var(--font-mono); color: var(--ink-tertiary); letter-spacing: 0.02em; }
+    .cp-variant > p { font-size: 14px; color: var(--ink-secondary); margin-bottom: var(--space-3); }
+    .cp-pair { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+    .cp-pair > div { background: var(--surface); color: var(--ink); display: flex; flex-direction: column; min-width: 0; }
+    .cp-pair > div + div { border-left: 1px solid var(--line); }
+    .cp-pair .cap { font: 500 11px var(--font-mono); color: var(--ink-tertiary); padding: var(--space-2) var(--space-4); }
+    @media (max-width: 640px) { .cp-pair { grid-template-columns: 1fr; } .cp-pair > div + div { border-left: 0; border-top: 1px solid var(--line); } }
+
+    /* The conversation: a few lines of earlier text, then the card. */
+    .cp-thread { flex: 1; padding: var(--space-5) var(--space-5) var(--space-3); display: flex; flex-direction: column; gap: var(--space-3); }
+    .cp-text { display: grid; gap: 6px; }
+    .cp-text span { display: block; height: 7px; border-radius: var(--radius-pill); background: var(--line); }
+    .cp-text span:nth-child(1) { width: 92%; } .cp-text span:nth-child(2) { width: 78%; } .cp-text span:nth-child(3) { width: 40%; }
+
+    /* The window behind a blocking card: a title row and a few grey blocks. */
+    .cp-stage { position: relative; height: 300px; overflow: hidden; }
+    .cp-window { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--surface); }
+    .cp-titlebar { height: 28px; flex: none; display: flex; align-items: center; gap: 6px; padding: 0 var(--space-3);
+                   border-bottom: 1px solid var(--line); background: var(--surface-sunken); }
+    .cp-titlebar i { width: 10px; height: 10px; border-radius: 50%; background: var(--ink-faint); }
+    .cp-titlebar b { margin-left: var(--space-3); width: 90px; height: 7px; border-radius: var(--radius-pill); background: var(--ink-faint); }
+    .cp-panes { flex: 1; display: grid; grid-template-columns: 38% 1fr; gap: var(--space-3); padding: var(--space-3); }
+    .cp-panes > div { display: flex; flex-direction: column; gap: var(--space-2); }
+    .cp-block { border-radius: var(--radius-md); background: var(--surface-sunken); }
+    .cp-block.line { height: 8px; border-radius: var(--radius-pill); background: var(--line); }
+    .cp-backdrop { position: absolute; inset: 0; }
+    .cp-backdrop.dim { background: var(--backdrop-dim); }
+    .cp-backdrop.tint { background: var(--backdrop-tint); }
+    .cp-stage .cp-card { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(340px, calc(100% - var(--space-6))); }
+
+    /* The card itself. Today's chrome is the app's live card (chat.css .card[data-live="true"]):
+       the raised surface and --shadow-1; in dark, a --line hairline as well. */
+    .cp-card { border-radius: var(--radius-lg); padding: var(--space-4) var(--space-5); font-size: 13px; line-height: 1.45;
+               background: var(--surface-raised); border: 1px solid transparent; box-shadow: var(--shadow-1); }
+    .cp-pair > [data-theme="dark"] .cp-card { border-color: var(--line); }
+    .cp-card .t { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .cp-card .s { color: var(--ink-secondary); margin-top: 2px; }
+    .cp-card .w { display: flex; gap: var(--space-2); align-items: baseline; margin-top: var(--space-3); color: var(--ink); }
+    .cp-card .w::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--warn); transform: translateY(-1px); }
+    .cp-card .drawer { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-3); padding-top: var(--space-3);
+                       border-top: 1px solid var(--line); color: var(--ink-secondary); }
+    .cp-card .drawer::before { content: ""; width: 0; height: 0; border-style: solid; border-width: 4px 0 4px 6px;
+                               border-color: transparent transparent transparent var(--ink-tertiary); }
+    .cp-card .acts { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-4); }
+    .cp-card .acts .btn { height: 28px; font-family: var(--font-ui); }
+
+    /* The variants: each changes one thing. */
+    .cp-card.v-fill { background: var(--surface-card); }
+    .cp-card.v-edge, .cp-pair > [data-theme="dark"] .cp-card.v-edge { border-color: var(--ink-faint); }
+    .cp-card.v-lift { box-shadow: var(--shadow-2); }
+    .cp-stage .cp-card.v-lift { background: var(--surface-overlay); box-shadow: var(--shadow-3); }
+
+    .cp-tokens .chip { display: inline-block; width: 14px; height: 14px; border-radius: var(--radius-xs); vertical-align: -2px;
+                       margin-right: var(--space-1); box-shadow: inset 0 0 0 1px var(--line); }
+    .cp-tokens .chip.bd { background: linear-gradient(var(--backdrop-dim), var(--backdrop-dim)), var(--surface-sunken); }
+    .cp-tokens .chip.bt { background: linear-gradient(var(--backdrop-tint), var(--backdrop-tint)), var(--ink-faint); }
+
     footer { border-top: 1px solid var(--line); margin-top: var(--space-10); padding: var(--space-6) var(--space-5);
              display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: space-between; align-items: center;
              color: var(--ink-tertiary); font-size: 14px; max-width: 1040px; margin-left: auto; margin-right: auto; }
@@ -363,6 +436,7 @@
       <li><a href="#companion">Companion</a></li>
       <li><a href="#pencil-marks">Pencil marks</a></li>
       <li><a href="#package">Using the package</a></li>
+      <li><a href="#cards-proposal">Cards: proposal</a></li>
     </ol>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch light and dark">Dark</button>
   </nav>
@@ -849,6 +923,83 @@ await drawMarkOn(el, { type: "curvedArrow", points: [[140, 60], [300, 180]], see
 
 @abimo/brand/marks/svg/arrow-light.svg   arrow-dark.svg   arrow-mono.svg   <span class="c"># and so on, for all eight</span></pre>
       <p class="small muted">Keep each mark’s seed with it. <code>draw.js</code> needs <code>tokens.css</code> for the colours and <code>fonts.css</code> for Caveat. The SVG files use the theme’s accent as a fixed colour (<code>-mono</code> takes <code>currentColor</code>); regenerate them with <code>npm run marks</code>; never edit them by hand.</p>
+    </section>
+
+    <!-- 11 =========================================================== -->
+    <section id="cards-proposal">
+      <p class="eyebrow">11 · Cards: proposal</p>
+      <h2>Cards: proposal</h2>
+      <p><strong>A comparison for a decision, not yet a guideline.</strong> One treatment is to be chosen for cards across Abimo Desk, set here as tokens first and then applied in the app. Nothing below is a rule until it is chosen.</p>
+      <p>Today a card is the raised surface on the window’s surface. In light both are white, so the card’s edge is only <code>--shadow-1</code> and is hard to see; in dark it has a <code>--line</code> hairline as well. Each variant below changes one thing from today and keeps the rest, so they can be told apart. Every sample is shown in light and in dark.</p>
+
+      <h3>A card in the conversation</h3>
+      <p class="muted small">One thing to say or ask, between the messages.</p>
+      <div class="cp-variant">
+        <h4>Today <span class="cp-tag">--surface-raised · --shadow-1 (dark: + --line)</span></h4>
+        <p>As the app draws a live card now.</p>
+        <div class="cp-pair"><div data-theme="light"><div class="cp-thread"><div class="cp-text" aria-hidden="true"><span></span><span></span><span></span></div><div class="cp-card"><div class="t">Exported Plants.desk</div><div class="s">A copy to give to someone. Your conversation and your own files weren’t included.</div></div></div><span class="cap">light</span></div><div data-theme="dark"><div class="cp-thread"><div class="cp-text" aria-hidden="true"><span></span><span></span><span></span></div><div class="cp-card"><div class="t">Exported Plants.desk</div><div class="s">A copy to give to someone. Your conversation and your own files weren’t included.</div></div></div><span class="cap">dark</span></div></div>
+      </div>
+      <div class="cp-variant">
+        <h4>A · Filled <span class="cp-tag">--surface-card (new)</span></h4>
+        <p>The card’s fill is a shade off the window’s white, so its whole area reads as a panel. Dark already has a raised fill a step off the window, so this changes light only. Not the sunken well: in the app that means a settled card.</p>
+        <div class="cp-pair"><div data-theme="light"><div class="cp-thread"><div class="cp-text" aria-hidden="true"><span></span><span></span><span></span></div><div class="cp-card v-fill"><div class="t">Exported Plants.desk</div><div class="s">A copy to give to someone. Your conversation and your own files weren’t included.</div></div></div><span class="cap">light</span></div><div data-theme="dark"><div class="cp-thread"><div class="cp-text" aria-hidden="true"><span></span><span></span><span></span></div><div class="cp-card v-fill"><div class="t">Exported Plants.desk</div><div class="s">A copy to give to someone. Your conversation and your own files weren’t included.</div></div></div><span class="cap">dark</span></div></div>
+      </div>
+      <div class="cp-variant">
+        <h4>B · Stronger border <span class="cp-tag">--ink-faint border</span></h4>
+        <p>A 1px border in <code>--ink-faint</code>, in both themes, in place of today’s faint edge.</p>
+        <div class="cp-pair"><div data-theme="light"><div class="cp-thread"><div class="cp-text" aria-hidden="true"><span></span><span></span><span></span></div><div class="cp-card v-edge"><div class="t">Exported Plants.desk</div><div class="s">A copy to give to someone. Your conversation and your own files weren’t included.</div></div></div><span class="cap">light</span></div><div data-theme="dark"><div class="cp-thread"><div class="cp-text" aria-hidden="true"><span></span><span></span><span></span></div><div class="cp-card v-edge"><div class="t">Exported Plants.desk</div><div class="s">A copy to give to someone. Your conversation and your own files weren’t included.</div></div></div><span class="cap">dark</span></div></div>
+      </div>
+      <div class="cp-variant">
+        <h4>C · Lifted <span class="cp-tag">--shadow-2</span></h4>
+        <p>The next shadow up, <code>--shadow-2</code>, in place of <code>--shadow-1</code>: the card stands off the page by its shadow alone.</p>
+        <div class="cp-pair"><div data-theme="light"><div class="cp-thread"><div class="cp-text" aria-hidden="true"><span></span><span></span><span></span></div><div class="cp-card v-lift"><div class="t">Exported Plants.desk</div><div class="s">A copy to give to someone. Your conversation and your own files weren’t included.</div></div></div><span class="cap">light</span></div><div data-theme="dark"><div class="cp-thread"><div class="cp-text" aria-hidden="true"><span></span><span></span><span></span></div><div class="cp-card v-lift"><div class="t">Exported Plants.desk</div><div class="s">A copy to give to someone. Your conversation and your own files weren’t included.</div></div></div><span class="cap">dark</span></div></div>
+      </div>
+
+      <h3>A card that blocks the window</h3>
+      <p class="muted small">It must be answered before anything else in the window can be used. Drawn over a stand-in for the window behind it. In the app today the window is hidden entirely while this card stands; it is drawn over the window here so the variants can be compared.</p>
+      <div class="cp-variant">
+        <h4>Today <span class="cp-tag">--surface-raised · --shadow-1 (dark: + --line)</span></h4>
+        <p>The live card’s chrome, with the window behind left as it is.</p>
+        <div class="cp-pair"><div data-theme="light"><div class="cp-stage"><div class="cp-window" aria-hidden="true"><div class="cp-titlebar"><i></i><i></i><i></i><b></b></div><div class="cp-panes"><div><span class="cp-block line" style="width:80%"></span><span class="cp-block line" style="width:64%"></span><span class="cp-block" style="height:64px"></span><span class="cp-block line" style="width:72%"></span><span class="cp-block line" style="width:50%"></span></div><div><span class="cp-block" style="height:96px"></span><span class="cp-block" style="flex:1"></span></div></div></div><div class="cp-card" role="dialog" aria-label="Document from someone else"><div class="t">Document from someone else</div><div class="s">It was made on another Mac. Open it only if you trust where it came from.</div><div class="w">This document also runs 2 programs of its own on this Mac.</div><div class="drawer">Technical details</div><div class="acts"><button class="btn" type="button" tabindex="-1">Don’t open</button><button class="btn primary" type="button" tabindex="-1">Open</button></div></div></div><span class="cap">light</span></div><div data-theme="dark"><div class="cp-stage"><div class="cp-window" aria-hidden="true"><div class="cp-titlebar"><i></i><i></i><i></i><b></b></div><div class="cp-panes"><div><span class="cp-block line" style="width:80%"></span><span class="cp-block line" style="width:64%"></span><span class="cp-block" style="height:64px"></span><span class="cp-block line" style="width:72%"></span><span class="cp-block line" style="width:50%"></span></div><div><span class="cp-block" style="height:96px"></span><span class="cp-block" style="flex:1"></span></div></div></div><div class="cp-card" role="dialog" aria-label="Document from someone else"><div class="t">Document from someone else</div><div class="s">It was made on another Mac. Open it only if you trust where it came from.</div><div class="w">This document also runs 2 programs of its own on this Mac.</div><div class="drawer">Technical details</div><div class="acts"><button class="btn" type="button" tabindex="-1">Don’t open</button><button class="btn primary" type="button" tabindex="-1">Open</button></div></div></div><span class="cap">dark</span></div></div>
+      </div>
+      <div class="cp-variant">
+        <h4>A · Filled <span class="cp-tag">--surface-card (new)</span></h4>
+        <p>The card’s fill is a shade off the window’s white. Light only; dark already has it.</p>
+        <div class="cp-pair"><div data-theme="light"><div class="cp-stage"><div class="cp-window" aria-hidden="true"><div class="cp-titlebar"><i></i><i></i><i></i><b></b></div><div class="cp-panes"><div><span class="cp-block line" style="width:80%"></span><span class="cp-block line" style="width:64%"></span><span class="cp-block" style="height:64px"></span><span class="cp-block line" style="width:72%"></span><span class="cp-block line" style="width:50%"></span></div><div><span class="cp-block" style="height:96px"></span><span class="cp-block" style="flex:1"></span></div></div></div><div class="cp-card v-fill" role="dialog" aria-label="Document from someone else"><div class="t">Document from someone else</div><div class="s">It was made on another Mac. Open it only if you trust where it came from.</div><div class="w">This document also runs 2 programs of its own on this Mac.</div><div class="drawer">Technical details</div><div class="acts"><button class="btn" type="button" tabindex="-1">Don’t open</button><button class="btn primary" type="button" tabindex="-1">Open</button></div></div></div><span class="cap">light</span></div><div data-theme="dark"><div class="cp-stage"><div class="cp-window" aria-hidden="true"><div class="cp-titlebar"><i></i><i></i><i></i><b></b></div><div class="cp-panes"><div><span class="cp-block line" style="width:80%"></span><span class="cp-block line" style="width:64%"></span><span class="cp-block" style="height:64px"></span><span class="cp-block line" style="width:72%"></span><span class="cp-block line" style="width:50%"></span></div><div><span class="cp-block" style="height:96px"></span><span class="cp-block" style="flex:1"></span></div></div></div><div class="cp-card v-fill" role="dialog" aria-label="Document from someone else"><div class="t">Document from someone else</div><div class="s">It was made on another Mac. Open it only if you trust where it came from.</div><div class="w">This document also runs 2 programs of its own on this Mac.</div><div class="drawer">Technical details</div><div class="acts"><button class="btn" type="button" tabindex="-1">Don’t open</button><button class="btn primary" type="button" tabindex="-1">Open</button></div></div></div><span class="cap">dark</span></div></div>
+      </div>
+      <div class="cp-variant">
+        <h4>B · Stronger border <span class="cp-tag">--ink-faint border</span></h4>
+        <p>A 1px border in <code>--ink-faint</code>, in both themes.</p>
+        <div class="cp-pair"><div data-theme="light"><div class="cp-stage"><div class="cp-window" aria-hidden="true"><div class="cp-titlebar"><i></i><i></i><i></i><b></b></div><div class="cp-panes"><div><span class="cp-block line" style="width:80%"></span><span class="cp-block line" style="width:64%"></span><span class="cp-block" style="height:64px"></span><span class="cp-block line" style="width:72%"></span><span class="cp-block line" style="width:50%"></span></div><div><span class="cp-block" style="height:96px"></span><span class="cp-block" style="flex:1"></span></div></div></div><div class="cp-card v-edge" role="dialog" aria-label="Document from someone else"><div class="t">Document from someone else</div><div class="s">It was made on another Mac. Open it only if you trust where it came from.</div><div class="w">This document also runs 2 programs of its own on this Mac.</div><div class="drawer">Technical details</div><div class="acts"><button class="btn" type="button" tabindex="-1">Don’t open</button><button class="btn primary" type="button" tabindex="-1">Open</button></div></div></div><span class="cap">light</span></div><div data-theme="dark"><div class="cp-stage"><div class="cp-window" aria-hidden="true"><div class="cp-titlebar"><i></i><i></i><i></i><b></b></div><div class="cp-panes"><div><span class="cp-block line" style="width:80%"></span><span class="cp-block line" style="width:64%"></span><span class="cp-block" style="height:64px"></span><span class="cp-block line" style="width:72%"></span><span class="cp-block line" style="width:50%"></span></div><div><span class="cp-block" style="height:96px"></span><span class="cp-block" style="flex:1"></span></div></div></div><div class="cp-card v-edge" role="dialog" aria-label="Document from someone else"><div class="t">Document from someone else</div><div class="s">It was made on another Mac. Open it only if you trust where it came from.</div><div class="w">This document also runs 2 programs of its own on this Mac.</div><div class="drawer">Technical details</div><div class="acts"><button class="btn" type="button" tabindex="-1">Don’t open</button><button class="btn primary" type="button" tabindex="-1">Open</button></div></div></div><span class="cap">dark</span></div></div>
+      </div>
+      <div class="cp-variant">
+        <h4>C · Lifted <span class="cp-tag">--surface-overlay · --shadow-3</span></h4>
+        <p>The overlay level: <code>--surface-overlay</code> with <code>--shadow-3</code>, so it floats above the window. In dark the overlay surface is also a step lighter.</p>
+        <div class="cp-pair"><div data-theme="light"><div class="cp-stage"><div class="cp-window" aria-hidden="true"><div class="cp-titlebar"><i></i><i></i><i></i><b></b></div><div class="cp-panes"><div><span class="cp-block line" style="width:80%"></span><span class="cp-block line" style="width:64%"></span><span class="cp-block" style="height:64px"></span><span class="cp-block line" style="width:72%"></span><span class="cp-block line" style="width:50%"></span></div><div><span class="cp-block" style="height:96px"></span><span class="cp-block" style="flex:1"></span></div></div></div><div class="cp-card v-lift" role="dialog" aria-label="Document from someone else"><div class="t">Document from someone else</div><div class="s">It was made on another Mac. Open it only if you trust where it came from.</div><div class="w">This document also runs 2 programs of its own on this Mac.</div><div class="drawer">Technical details</div><div class="acts"><button class="btn" type="button" tabindex="-1">Don’t open</button><button class="btn primary" type="button" tabindex="-1">Open</button></div></div></div><span class="cap">light</span></div><div data-theme="dark"><div class="cp-stage"><div class="cp-window" aria-hidden="true"><div class="cp-titlebar"><i></i><i></i><i></i><b></b></div><div class="cp-panes"><div><span class="cp-block line" style="width:80%"></span><span class="cp-block line" style="width:64%"></span><span class="cp-block" style="height:64px"></span><span class="cp-block line" style="width:72%"></span><span class="cp-block line" style="width:50%"></span></div><div><span class="cp-block" style="height:96px"></span><span class="cp-block" style="flex:1"></span></div></div></div><div class="cp-card v-lift" role="dialog" aria-label="Document from someone else"><div class="t">Document from someone else</div><div class="s">It was made on another Mac. Open it only if you trust where it came from.</div><div class="w">This document also runs 2 programs of its own on this Mac.</div><div class="drawer">Technical details</div><div class="acts"><button class="btn" type="button" tabindex="-1">Don’t open</button><button class="btn primary" type="button" tabindex="-1">Open</button></div></div></div><span class="cap">dark</span></div></div>
+      </div>
+      <div class="cp-variant">
+        <h4>D · Window dimmed <span class="cp-tag">--backdrop-dim (new)</span></h4>
+        <p>The card as today; the window behind is darkened, as a dialog’s backdrop is.</p>
+        <div class="cp-pair"><div data-theme="light"><div class="cp-stage"><div class="cp-window" aria-hidden="true"><div class="cp-titlebar"><i></i><i></i><i></i><b></b></div><div class="cp-panes"><div><span class="cp-block line" style="width:80%"></span><span class="cp-block line" style="width:64%"></span><span class="cp-block" style="height:64px"></span><span class="cp-block line" style="width:72%"></span><span class="cp-block line" style="width:50%"></span></div><div><span class="cp-block" style="height:96px"></span><span class="cp-block" style="flex:1"></span></div></div></div><div class="cp-backdrop dim" aria-hidden="true"></div><div class="cp-card" role="dialog" aria-label="Document from someone else"><div class="t">Document from someone else</div><div class="s">It was made on another Mac. Open it only if you trust where it came from.</div><div class="w">This document also runs 2 programs of its own on this Mac.</div><div class="drawer">Technical details</div><div class="acts"><button class="btn" type="button" tabindex="-1">Don’t open</button><button class="btn primary" type="button" tabindex="-1">Open</button></div></div></div><span class="cap">light</span></div><div data-theme="dark"><div class="cp-stage"><div class="cp-window" aria-hidden="true"><div class="cp-titlebar"><i></i><i></i><i></i><b></b></div><div class="cp-panes"><div><span class="cp-block line" style="width:80%"></span><span class="cp-block line" style="width:64%"></span><span class="cp-block" style="height:64px"></span><span class="cp-block line" style="width:72%"></span><span class="cp-block line" style="width:50%"></span></div><div><span class="cp-block" style="height:96px"></span><span class="cp-block" style="flex:1"></span></div></div></div><div class="cp-backdrop dim" aria-hidden="true"></div><div class="cp-card" role="dialog" aria-label="Document from someone else"><div class="t">Document from someone else</div><div class="s">It was made on another Mac. Open it only if you trust where it came from.</div><div class="w">This document also runs 2 programs of its own on this Mac.</div><div class="drawer">Technical details</div><div class="acts"><button class="btn" type="button" tabindex="-1">Don’t open</button><button class="btn primary" type="button" tabindex="-1">Open</button></div></div></div><span class="cap">dark</span></div></div>
+      </div>
+      <div class="cp-variant">
+        <h4>E · Window tinted <span class="cp-tag">--backdrop-tint (new)</span></h4>
+        <p>The card as today; the window behind is washed over with the sunken well’s colour, so it recedes without going dark.</p>
+        <div class="cp-pair"><div data-theme="light"><div class="cp-stage"><div class="cp-window" aria-hidden="true"><div class="cp-titlebar"><i></i><i></i><i></i><b></b></div><div class="cp-panes"><div><span class="cp-block line" style="width:80%"></span><span class="cp-block line" style="width:64%"></span><span class="cp-block" style="height:64px"></span><span class="cp-block line" style="width:72%"></span><span class="cp-block line" style="width:50%"></span></div><div><span class="cp-block" style="height:96px"></span><span class="cp-block" style="flex:1"></span></div></div></div><div class="cp-backdrop tint" aria-hidden="true"></div><div class="cp-card" role="dialog" aria-label="Document from someone else"><div class="t">Document from someone else</div><div class="s">It was made on another Mac. Open it only if you trust where it came from.</div><div class="w">This document also runs 2 programs of its own on this Mac.</div><div class="drawer">Technical details</div><div class="acts"><button class="btn" type="button" tabindex="-1">Don’t open</button><button class="btn primary" type="button" tabindex="-1">Open</button></div></div></div><span class="cap">light</span></div><div data-theme="dark"><div class="cp-stage"><div class="cp-window" aria-hidden="true"><div class="cp-titlebar"><i></i><i></i><i></i><b></b></div><div class="cp-panes"><div><span class="cp-block line" style="width:80%"></span><span class="cp-block line" style="width:64%"></span><span class="cp-block" style="height:64px"></span><span class="cp-block line" style="width:72%"></span><span class="cp-block line" style="width:50%"></span></div><div><span class="cp-block" style="height:96px"></span><span class="cp-block" style="flex:1"></span></div></div></div><div class="cp-backdrop tint" aria-hidden="true"></div><div class="cp-card" role="dialog" aria-label="Document from someone else"><div class="t">Document from someone else</div><div class="s">It was made on another Mac. Open it only if you trust where it came from.</div><div class="w">This document also runs 2 programs of its own on this Mac.</div><div class="drawer">Technical details</div><div class="acts"><button class="btn" type="button" tabindex="-1">Don’t open</button><button class="btn primary" type="button" tabindex="-1">Open</button></div></div></div><span class="cap">dark</span></div></div>
+      </div>
+
+      <h3>Tokens this would add</h3>
+      <p class="small muted">Every other value above is an existing token. These three are not; on this page they are defined for this section alone. Only the chosen variant’s token would be added to <code>tokens.css</code>.</p>
+      <div class="table-wrap cp-tokens">
+        <table class="stack">
+          <thead><tr><th>Token</th><th>For</th><th>Light</th><th>Dark</th></tr></thead>
+          <tbody>
+            <tr><td data-h="Token"><code>--surface-card</code></td><td data-h="For">A card’s fill when it must read apart from the window: a shade off the surface, lighter than the sunken well. In dark, the raised surface’s value.</td><td data-h="Light"><span data-theme="light"><span class="chip " style="background: var(--surface-card)"></span></span><code>#faf9f7</code></td><td data-h="Dark"><span data-theme="dark"><span class="chip " style="background: var(--surface-card)"></span></span><code>#23211e</code></td></tr>
+            <tr><td data-h="Token"><code>--backdrop-dim</code></td><td data-h="For">The window behind a blocking card, darkened. Lighter than the app’s <code>--scrim</code> (72%), which is for the lightbox.</td><td data-h="Light"><span data-theme="light"><span class="chip bd" style=""></span></span><code>rgba(33,31,28,.32)</code></td><td data-h="Dark"><span data-theme="dark"><span class="chip bd" style=""></span></span><code>rgba(0,0,0,.55)</code></td></tr>
+            <tr><td data-h="Token"><code>--backdrop-tint</code></td><td data-h="For">The window behind a blocking card, washed over with the sunken well (<code>--surface-sunken</code> at 86% in light, 78% in dark).</td><td data-h="Light"><span data-theme="light"><span class="chip bt" style=""></span></span><code>rgba(247,246,244,.86)</code></td><td data-h="Dark"><span data-theme="dark"><span class="chip bt" style=""></span></span><code>rgba(17,16,16,.78)</code></td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
   </main>
 

@@ -27,10 +27,12 @@
   color-scheme: light;
 
   /* -- Surfaces ------------------------------------------------
-     Pure white plane, warm-neutral wells. Depth is shadow. */
+     Pure white plane, warm-neutral wells. Depth is shadow.
+     A live card is the accent wash, an answered one the well:
+     the two differ by hue (in light, by hue alone). */
   --surface:        #ffffff;
-  --surface-sunken: #f7f6f4;
-  --surface-raised: #ffffff;   /* + shadow */
+  --surface-sunken: #f7f6f4;   /* wells; an answered card */
+  --surface-raised: #ffffff;   /* + shadow; panels, not a live card (that is --accent-surface) */
   --surface-overlay:#ffffff;   /* + shadow-3/4 */
 
   /* -- Ink (charcoal, warm-neutral) ---------------------------- */
@@ -46,7 +48,7 @@
   --accent:         #cd4800;
   --accent-hover:   #c04a05;
   --accent-ink:     #ffffff;
-  --accent-surface: #fdf5f0;   /* tinted wash, as light as --surface-sunken; words on it are ink (15.3:1), never --accent (4.31:1) */
+  --accent-surface: #fdf5f0;   /* tinted wash: a live card, a speech bubble, a selection; as light as --surface-sunken; words on it are ink (15.3:1), never --accent (4.31:1) */
   --accent-line:    #fbe3d7;   /* the wash's hairline, as --line is the well's */
 
   /* -- Status (semantic only — never decorative) ----------------

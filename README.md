@@ -5,8 +5,8 @@ the logos. Abimo Desk (the app) and the Abimo website both install it as a
 dependency straight from git, so they draw from one source.
 
 **The brand guidelines** are [`guidelines/index.html`](guidelines/index.html):
-naming, logo, colour, type, voice, motion, the Companion and the pencil
-marks. Open it straight
+naming, logo, colour, type, voice, motion, the Companion, the pencil
+marks and cards. Open it straight
 from disk; it loads only this package's own files.
 
 There is **no build step, and none may ever be added.** The package is

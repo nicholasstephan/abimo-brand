@@ -353,11 +353,22 @@
     .cp-titlebar b { margin-left: var(--space-3); width: 90px; height: 7px; border-radius: var(--radius-pill); background: var(--ink-faint); }
     .cp-stage .cp-card { margin: var(--space-7) auto var(--space-5); width: min(340px, calc(100% - var(--space-6))); }
 
-    /* The collapsed conversation: one speech bubble on the desk, a card inside it. */
+    /* The collapsed conversation: one speech bubble on the desk. Where it holds a card,
+       the bubble is the card: one box, with the live card's wash, hairline and shadow,
+       the bubble's own radius and padding; the content has no surface of its own. */
     .cp-bubble { margin: var(--space-5); max-width: 360px; background: var(--accent-surface); border: 1px solid var(--accent-line);
-                 border-radius: var(--radius-lg) var(--radius-lg) var(--radius-lg) var(--radius-sm); padding: var(--space-3);
+                 border-radius: var(--radius-lg) var(--radius-lg) var(--radius-lg) var(--radius-sm); padding: var(--space-3) var(--space-4);
                  font-size: 13px; line-height: 1.45; color: var(--ink); }
-    .cp-bubble > p { margin: 0 var(--space-1) var(--space-3); }
+    .cp-bubble.holds-card { box-shadow: var(--shadow-1); }
+    .cp-bubble .t { font-size: 14px; font-weight: 600; }
+    .cp-bubble .s { color: var(--ink-secondary); margin-top: 2px; }
+    .cp-bubble .row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-3); }
+    .cp-select { display: inline-flex; align-items: center; gap: var(--space-2); height: 28px; padding: 0 var(--space-2) 0 var(--space-3);
+                 background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--ink); }
+    .cp-select::after { content: ""; width: 0; height: 0; border-style: solid; border-width: 5px 4px 0 4px;
+                        border-color: var(--ink-secondary) transparent transparent transparent; }
+    .cp-bubble .foot { display: flex; justify-content: space-between; gap: var(--space-2); margin-top: var(--space-4); }
+    .cp-bubble .foot .btn { height: 28px; font-family: var(--font-ui); }
 
     /* A card. Live: the wash, its hairline and --shadow-1. Answered: the sunken well, flat. */
     .cp-card { border-radius: var(--radius-lg); padding: var(--space-4) var(--space-5); font-size: 13px; line-height: 1.45; color: var(--ink);
@@ -915,8 +926,8 @@ await drawMarkOn(el, { type: "curvedArrow", points: [[140, 60], [300, 180]], see
       <p class="muted small">A card that must be answered before the document opens stands alone in the window: nothing else of it is shown. It is a live card like any other. The warning line’s words are ink; the gold is the dot beside them.</p>
 
       <h3>Inside a speech bubble</h3>
-      <div class="cp-pair"><div data-theme="light"><div class="desk-ground" style="border:0; border-radius:0; flex:1"><div class="cp-bubble"><p>Here’s the copy. Shall I show it to you?</p><div class="cp-card"><div class="t">Exported Plants.desk</div><div class="s">A copy to give to someone. Your conversation and your own files weren’t included.</div><div class="acts"><button class="btn primary" type="button" tabindex="-1">Show in Finder</button></div></div></div></div><span class="cap">light</span></div><div data-theme="dark"><div class="desk-ground" style="border:0; border-radius:0; flex:1"><div class="cp-bubble"><p>Here’s the copy. Shall I show it to you?</p><div class="cp-card"><div class="t">Exported Plants.desk</div><div class="s">A copy to give to someone. Your conversation and your own files weren’t included.</div><div class="acts"><button class="btn primary" type="button" tabindex="-1">Show in Finder</button></div></div></div></div><span class="cap">dark</span></div></div>
-      <p class="muted small">The collapsed conversation shows a card inside a bubble, wash on wash. There the card is told from the bubble by its own edge: the <code>--accent-line</code> hairline and <code>--shadow-1</code> it has everywhere. Never a second tint and never orange.</p>
+      <div class="cp-pair"><div data-theme="light"><div class="desk-ground" style="border:0; border-radius:0; flex:1"><div class="cp-bubble holds-card" role="group" aria-label="Agent for this document"><div class="t">Agent for this document</div><div class="s">Press Connect to use Codex CLI for this document.</div><div class="row"><span>Conversation</span><span class="cp-select" aria-hidden="true">Codex CLI</span></div><div class="foot"><button class="btn" type="button" tabindex="-1">Not now</button><button class="btn primary" type="button" tabindex="-1">Connect</button></div></div></div><span class="cap">light</span></div><div data-theme="dark"><div class="desk-ground" style="border:0; border-radius:0; flex:1"><div class="cp-bubble holds-card" role="group" aria-label="Agent for this document"><div class="t">Agent for this document</div><div class="s">Press Connect to use Codex CLI for this document.</div><div class="row"><span>Conversation</span><span class="cp-select" aria-hidden="true">Codex CLI</span></div><div class="foot"><button class="btn" type="button" tabindex="-1">Not now</button><button class="btn primary" type="button" tabindex="-1">Connect</button></div></div></div><span class="cap">dark</span></div></div>
+      <p class="muted small"><strong>Where a bubble holds a card, the bubble is the card.</strong> The collapsed conversation shows a card in a bubble as one box: the bubble takes the live card’s surface, the wash with its <code>--accent-line</code> hairline and <code>--shadow-1</code>, at the bubble’s own radius, and the card’s content sits at the bubble’s own padding, with no surface, border, shadow or radius of its own. Nothing separates the card from the bubble, because they are one: never a box inside a box. A control keeps its own surface on the wash, as the select here is <code>--surface</code>. A bubble that holds only words is unchanged.</p>
 
       <h3>Rules</h3>
       <ul class="plain">
